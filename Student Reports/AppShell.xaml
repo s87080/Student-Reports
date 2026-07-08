@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="Student_Reports.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:Student_Reports"
+    xmlns:AppPages="clr-namespace:Student_Reports.AppPages"
+    Title="Student_Reports"
+    Shell.TabBarBackgroundColor="{StaticResource WhiteColor}"
+    Shell.TabBarForegroundColor="{StaticResource PrimaryColor}"
+    Shell.TabBarTitleColor="{StaticResource PrimaryColor}"
+    Shell.TabBarUnselectedColor="{StaticResource IconGrayColor}">
+    
+
+   
+    <TabBar>
+        <!-- HOME -->
+        <Tab Title="Home" Icon="home.png">
+            <ShellContent Route="Dashboard"
+                ContentTemplate="{DataTemplate AppPages:Dashboard}" />
+        </Tab>
+        <!-- HOME -->
+        <Tab Title="Students" Icon="group.png">
+            <ShellContent Route="Students" ContentTemplate="{DataTemplate AppPages:Students}" />
+        </Tab>
+        <!-- HOME -->
+        <Tab Title="Attendence" Icon="school.png">
+            <ShellContent  Route="Attendance" ContentTemplate="{DataTemplate AppPages:Attendance}" />
+        </Tab>
+        <!-- HOME -->
+        <Tab Title="Marks" Icon="reports.png">
+            <ShellContent Route="Marks"  ContentTemplate="{DataTemplate AppPages:Marks}" />
+        </Tab>
+        <!-- HOME -->
+        <Tab Title="Reports" Icon="reports.png">
+            <ShellContent  Route="Reports" ContentTemplate="{DataTemplate AppPages:Reports}" />
+        </Tab>
+    </TabBar>
+      
+</Shell>

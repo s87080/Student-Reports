@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Student_Reports.AppPages.SignIn"
+             Title="SignIn"
+             Shell.NavBarIsVisible="False"
+             Shell.TabBarIsVisible="False"
+             BackgroundColor="{DynamicResource WhiteColor}">
+    <Grid RowDefinitions="Auto,*">
+        <Label Text="Welcome"
+               TextColor="{DynamicResource PrimaryColor}"
+               FontAttributes="Bold"
+               FontSize="30" 
+               VerticalOptions="Center"
+               HorizontalOptions="Center"
+               Margin="40"
+               />
+
+        <Border Grid.Row="1" StrokeThickness="0" BackgroundColor="{DynamicResource BackgroundColor}" Padding="15,10">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="70,70,0,0"/>
+            </Border.StrokeShape>            
+            <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto" Padding="30" RowSpacing="15">
+                <Grid Grid.Row="0" RowDefinitions="Auto,Auto" RowSpacing="8">
+                    <Label Text="Username or Email" TextColor="{DynamicResource TextPrimaryColor}"/>
+                    <Frame Grid.Row="1" Padding="20,0,20,0" 
+                             BorderColor="{DynamicResource BorderColor}" 
+                             BackgroundColor="{DynamicResource LightGrayColor}"
+                             CornerRadius="30">
+
+                        <Entry Placeholder="example@gmail.com" 
+                             PlaceholderColor="{DynamicResource PlaceholderTextColor}" 
+                             Keyboard="Email" 
+                             TextColor="{DynamicResource TextPrimaryColor}"/>
+                    </Frame>
+                </Grid>
+
+                <Grid Grid.Row="1" RowDefinitions="Auto,Auto" RowSpacing="8">
+                    <Label Text="Password" TextColor="{DynamicResource TextPrimaryColor}"/>
+
+                    <Frame Grid.Row="1" Padding="20,0,20,0" 
+                           BorderColor="{DynamicResource BorderColor}" 
+                           BackgroundColor="{DynamicResource LightGrayColor}"
+                           CornerRadius="30">
+
+                        <Entry Placeholder="123456"
+                          PlaceholderColor="{DynamicResource PlaceholderTextColor}" 
+                          IsPassword="True" 
+                          TextColor="{DynamicResource TextPrimaryColor}"/>
+                    </Frame>
+                </Grid>
+
+                <Grid Grid.Row="2" RowDefinitions="Auto,Auto,Auto,Auto,Auto" RowSpacing="12">
+                    <Button x:Name="LoginButton"
+                            Text="Log In"
+                            BackgroundColor="{DynamicResource PrimaryColor}"
+                            CornerRadius="20"
+                            Margin="0,50,0,0"
+                            Padding="60,0"
+                            TextColor="{DynamicResource WhiteColor}"
+                            FontAttributes="Bold"
+                            FontSize="18"
+                            HorizontalOptions="Center"
+                            Clicked="GoToDashboard"
+                            
+                    />
+                    <ActivityIndicator x:Name="LoadingIndicator"
+                                       IsRunning="False"
+                                       IsVisible="False"
+                                       Color="{DynamicResource PrimaryLightColor}"
+                                       HorizontalOptions="Center"
+                                       HeightRequest="40"
+                                       WidthRequest="40"
+                                       Margin="0,-45,0,0"/>
+
+                    <Label Grid.Row="1"
+                           Text="Forget Password?"
+                           HorizontalOptions="Center"
+                           TextColor="{DynamicResource TextPrimaryColor}"
+                           FontSize="12"
+                    >
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnForget"/>
+                        </Label.GestureRecognizers>
+                    </Label>
+
+                    <Button Grid.Row="2"
+                            Text="Sign Up"
+                            BackgroundColor="{DynamicResource PrimaryColor}"
+                            CornerRadius="20"
+                            Padding="58,0"
+                            TextColor="{DynamicResource WhiteColor}"
+                            FontAttributes="Bold"
+                            FontSize="18"
+                            HorizontalOptions="Center"
+                            Clicked="SignUp"
+                            
+                    />
+                </Grid>
+
+                <Grid Grid.Row="3" RowDefinitions="*,Auto,*" Padding="0">
+                    <Label Text="or sign up with" 
+                           FontSize="12"
+                           HorizontalOptions="Center"
+                           TextColor="{DynamicResource TextPrimaryColor}"
+                    />
+                    <Grid Grid.Row="1" ColumnDefinitions="Auto,Auto" ColumnSpacing="15" HorizontalOptions="Center" Padding="10">
+                        <Image Source="facebook_logo.png"
+                               HeightRequest="25"
+                               WidthRequest="25"/>
+                        <Image Grid.Column="1"
+                               Source="google_icon.png"
+                               HeightRequest="25"
+                               WidthRequest="25"/>
+                    </Grid>
+
+                    <Label Grid.Row="2" HorizontalOptions="Center" Padding="0,05">
+                        <Label.FormattedText>
+                            <FormattedString>
+                                <Span Text="Don't have an account? " FontSize="12" TextColor="{DynamicResource TextPrimaryColor}"/>
+                                <Span Text="Sign Up" FontSize="12" TextColor="{DynamicResource PrimaryColor}">
+                                    <Span.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="Sign"/>
+                                    </Span.GestureRecognizers>
+                                </Span>
+                            </FormattedString>
+
+                        </Label.FormattedText>
+                    </Label>
+                </Grid>
+            </Grid>
+        </Border>
+    </Grid>
+</ContentPage>

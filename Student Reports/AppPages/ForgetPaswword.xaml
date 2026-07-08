@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Student_Reports.AppPages.ForgetPaswword"
+             Title="ForgetPaswword"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{DynamicResource WhiteColor}">
+    <Grid RowDefinitions="Auto,*">
+        <Label Text="Forgot Password"
+               TextColor="{DynamicResource PrimaryColor}"
+               FontSize="30" 
+               VerticalOptions="Center"
+               HorizontalOptions="Center"
+               Margin="35"
+               FontAttributes="Bold"
+               />
+        <Border Grid.Row="1" StrokeThickness="0" 
+                BackgroundColor="{DynamicResource BackgroundColor}"
+                Padding="15,10">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="70,70,0,0"/>
+            </Border.StrokeShape>
+            <ScrollView>
+                <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto" Padding="30" RowSpacing="15" VerticalOptions="Center">
+                    <Grid Grid.Row="0" RowDefinitions="Auto,Auto" RowSpacing="8">
+                        <Label Text="Reset Password?" 
+                               TextColor="{DynamicResource TextPrimaryColor}" 
+                               FontAttributes="Bold" FontSize="20"/>
+                        <Label Grid.Row="1" Text="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. " 
+                               TextColor="{DynamicResource TextPrimaryColor}"/>
+
+                    </Grid>
+                    <Grid Grid.Row="1" RowDefinitions="Auto,Auto" RowSpacing="8" Margin="0,40,0,0">
+                        <Label Text="Enter Email Address" 
+                               TextColor="{DynamicResource TextPrimaryColor}" 
+                               FontAttributes="Bold"/>
+
+                        <Frame  Grid.Row="1" Padding="20,0,20,0" 
+                                BorderColor="{DynamicResource BorderColor}" 
+                                BackgroundColor="{DynamicResource LightGrayColor}"
+                                CornerRadius="30">
+
+                            <Entry Placeholder="example@example.com"
+                                   PlaceholderColor="{DynamicResource PlaceholderTextColor}" 
+                                   Keyboard="Email" 
+                                   TextColor="{DynamicResource TextPrimaryColor}"/>
+                        </Frame>
+                    </Grid>
+                    <Grid Grid.Row="2"  RowSpacing="10">
+                        <Button Text="Next Step"
+                                BackgroundColor="{DynamicResource PrimaryColor}"
+                                CornerRadius="20"
+                                Margin="0,50,0,0"
+                                Padding="60,0"
+                                TextColor="{DynamicResource White}"
+                                FontAttributes="Bold"
+                                FontSize="18"
+                                HorizontalOptions="Center"
+                                Clicked="Next"
+                                />
+
+                    </Grid>
+                    <Grid Grid.Row="3">
+                        <Button Text="Sign UP"
+                                BackgroundColor="{DynamicResource PrimaryColor}"
+                                CornerRadius="20"
+                                Margin="0,50,0,0"
+                                Padding="60,0"
+                                TextColor="{DynamicResource White}"
+                                FontAttributes="Bold"
+                                FontSize="18"
+                                HorizontalOptions="Center"
+                                Clicked="SignIn"
+                                />
+
+                    </Grid>
+                    <Grid Grid.Row="4" RowDefinitions="Auto,Auto,Auto">
+                        <Label Text="or sign up with" 
+                               FontSize="12"
+                               HorizontalOptions="Center"
+                               TextColor="{DynamicResource TextPrimaryColor}"
+                               FontAttributes="Bold"/>
+                        <Grid Grid.Row="1" ColumnDefinitions="Auto,Auto" ColumnSpacing="15" HorizontalOptions="Center" Padding="10">
+                            <Image Source="facebook_logo.png"
+                                   HeightRequest="25"
+                                   WidthRequest="25"/>
+                            <Image Grid.Column="1"
+                                   Source="google_icon.png"
+                                   HeightRequest="25"
+                                   WidthRequest="25"/>
+                        </Grid>
+                        <Label Grid.Row="2" HorizontalOptions="Center" Padding="0,05">
+                            <Label.FormattedText>
+                                <FormattedString>
+                                    <Span Text="Don't have an account? " FontSize="12" TextColor="{DynamicResource TextPrimaryColor}" FontAttributes="Bold"/>
+                                    <Span Text="Sign Up" FontSize="12" TextColor="{DynamicResource PrimaryColor}" FontAttributes="Bold">
+                                    </Span>
+                                </FormattedString>
+
+                            </Label.FormattedText>
+                        </Label>
+                    </Grid>
+                </Grid>
+            </ScrollView>
+        </Border>
+    </Grid>
+
+
+</ContentPage>

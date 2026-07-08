@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Student_Reports.AppPages.Reports"
+             Title="Reports"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{DynamicResource WhiteColor}">
+    <ScrollView>
+    <Grid RowDefinitions="auto,auto,auto,auto,auto,auto">
+
+        <Grid Grid.Row="0" 
+           ColumnDefinitions="auto,*,auto"                        
+           ColumnSpacing="20" 
+           BackgroundColor="{DynamicResource PrimaryColor}"
+           HeightRequest="50">
+            <Image Source="leftarrow.png"
+                HeightRequest="30"
+                WidthRequest="20"
+                Margin="20,0,0,0"
+                VerticalOptions="Center"
+                />
+            <Label Grid.Column="1"
+                Text="Report Card" 
+                HorizontalTextAlignment="Center" 
+                VerticalOptions="Center"
+                HorizontalOptions="Center"
+                TextColor="{DynamicResource WhiteColor}"
+                FontAttributes="Bold"
+                FontSize="20"
+                />
+            <Image Grid.Column="2" 
+                Source="checkblue.png"
+                HeightRequest="30"
+                WidthRequest="20"
+                VerticalOptions="Center"
+                Margin="0,0,20,0"
+                >
+                <!--<Image.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnAddStudents"/>
+                </Image.GestureRecognizers>-->
+            </Image>
+        </Grid>
+        <Grid Grid.Row="1" ColumnDefinitions="auto,*" HorizontalOptions="Center" Margin="0,30,0,0" ColumnSpacing="30">
+            <Image Source="shield.png" HeightRequest="60" WidthRequest="60" VerticalOptions="Start"/>
+            <Grid RowDefinitions="Auto,Auto" Grid.Column="1" VerticalOptions="Center" RowSpacing="0">
+                <Label Text="ABC Public School"
+                       FontAttributes="Bold"
+                       FontSize="25"
+                       TextColor="{DynamicResource TextPrimaryColor}"/>
+                <Label Text="Report Card"
+                       Grid.Row="1"
+                       HorizontalOptions="Center"
+                       FontAttributes="Bold"
+                       FontSize="18"
+                       TextColor="{DynamicResource TextPrimaryColor}"/>
+            </Grid>
+        </Grid>
+        <Grid Grid.Row="2" Padding="20" RowDefinitions="auto">
+            <Border Grid.Row="0"
+                    Stroke="{DynamicResource WhiteColor}"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 15"
+                    BackgroundColor="{DynamicResource WhiteColor}">
+
+                <Grid RowDefinitions="Auto"
+                      Padding="15">
+                    <!-- Top Section -->
+                    <Grid Grid.Row="0"
+                          ColumnDefinitions="Auto,*,Auto"
+                          ColumnSpacing="15">
+
+                        <!-- Student Image -->
+                        <Frame WidthRequest="90"
+                               HeightRequest="90"
+                               CornerRadius="10"
+                               Padding="0"
+                               HasShadow="False"
+                               IsClippedToBounds="True">
+
+                            <Image Source="user.png"
+                           Aspect="AspectFill"/>
+                        </Frame>
+
+                        <!-- Name & Class -->
+                        <Grid Grid.Column="1"
+                              RowDefinitions="Auto,Auto,Auto,auto"
+                              RowSpacing="5"
+                              VerticalOptions="Center">
+
+                            <Label Text="Aarav Sharma"
+                                   FontSize="22"
+                                   FontAttributes="Bold"
+                                   TextColor="Black"/>
+
+                            <Label Grid.Row="1"
+                                   Text="Roll No: 101"
+                                   FontSize="14"
+                                   TextColor="Gray"/>
+                            <Label Grid.Row="2"
+                                   Text="Class: 10-A"
+                                   FontSize="14"
+                                   TextColor="Gray"/>
+                            <Label Grid.Row="3"
+                                   Text="Section: 2023-24"
+                                   FontSize="14"
+                                   TextColor="Gray"/>
+
+                            
+
+                        </Grid>
+
+                        <!-- Badge -->
+                        <!--
+                <Frame Grid.Column="2"
+                       WidthRequest="28"
+                       HeightRequest="28"
+                       CornerRadius="14"
+                       BackgroundColor="#4F46E5"
+                       Padding="0"
+                       VerticalOptions="Center">
+
+                    <Label Text="3"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"
+                           TextColor="White"
+                           FontSize="13"
+                           FontAttributes="Bold"/>
+                </Frame>-->
+
+                    </Grid>
+                </Grid>
+            </Border>
+        </Grid>
+        <Grid Grid.Row="3"
+              Margin="20"
+              RowSpacing="0"
+              ColumnSpacing="0"
+              RowDefinitions="auto,45,45,45,45,45,45,45,45,45,45"
+              ColumnDefinitions="2*,*,*,*">
+
+            <!-- Header -->
+            <BoxView Grid.Row="0" Grid.ColumnSpan="4" Color="#F2F3FF"/>
+
+            <Label Grid.Row="0" Grid.Column="0" Text="Subject" VerticalTextAlignment="Center" Margin="10,10" FontAttributes="Bold"/>
+            <Label Grid.Row="0" Grid.Column="1" Text="Max Marks" VerticalTextAlignment="Center" HorizontalTextAlignment="Center" FontAttributes="Bold"/>
+            <Label Grid.Row="0" Grid.Column="2" Text="Obtained Marks" VerticalTextAlignment="Center" HorizontalTextAlignment="Center" FontAttributes="Bold"/>
+            <Label Grid.Row="0" Grid.Column="3" Text="Grade" VerticalTextAlignment="Center" HorizontalTextAlignment="Center" FontAttributes="Bold"/>
+
+            <!-- English -->
+            <Label Grid.Row="1" Grid.Column="0" Text="English" Margin="10,10"/>
+            <Label Grid.Row="1" Grid.Column="1" Text="100" HorizontalTextAlignment="Center"/>
+            <Label Grid.Row="1" Grid.Column="2" Text="82" HorizontalTextAlignment="Center"/>
+            <Label Grid.Row="1" Grid.Column="3" Text="B" HorizontalTextAlignment="Center"/>
+
+            <!--Hindi-->
+            <Label Grid.Row="2" Grid.Column="0" Text="Hindi" Margin="10,10"/>
+            <Label Grid.Row="2" Grid.Column="1" Text="100" HorizontalTextAlignment="Center"/>
+            <Label Grid.Row="2" Grid.Column="2" Text="82" HorizontalTextAlignment="Center"/>
+            <Label Grid.Row="2" Grid.Column="3" Text="A" HorizontalTextAlignment="Center"/>
+            
+            <!--Mathematics-->
+            <Label Grid.Row="3" Grid.Column="0" Text="Mathematics" Margin="10,10"/>
+            <Label Grid.Row="3" Grid.Column="1" Text="100" HorizontalTextAlignment="Center"/>
+            <Label Grid.Row="3" Grid.Column="2" Text="92" HorizontalTextAlignment="Center"/>
+            <Label Grid.Row="3" Grid.Column="3" Text="A+" HorizontalTextAlignment="Center"/>
+            <!--Science-->
+            <Label Grid.Row="4" Grid.Column="0" Text="Science" Margin="10,10"/>
+            <Label Grid.Row="4" Grid.Column="1" Text="100" HorizontalTextAlignment="Center"/>
+            <Label Grid.Row="4" Grid.Column="2" Text="85" HorizontalTextAlignment="Center"/>
+            <Label Grid.Row="4" Grid.Column="3" Text="A" HorizontalTextAlignment="Center"/>
+            <!--Social Science-->
+            <Label Grid.Row="5" Grid.Column="0" Text="Social Science" Margin="10,10"/>
+            <Label Grid.Row="5" Grid.Column="1" Text="100" HorizontalTextAlignment="Center"/>
+            <Label Grid.Row="5" Grid.Column="2" Text="87" HorizontalTextAlignment="Center"/>
+            <Label Grid.Row="5" Grid.Column="3" Text="A" HorizontalTextAlignment="Center"/>
+            <!--Computer-->
+            <Label Grid.Row="6" Grid.Column="0" Text="Computer" Margin="10,10"/>
+            <Label Grid.Row="6" Grid.Column="1" Text="100" HorizontalTextAlignment="Center"/>
+            <Label Grid.Row="6" Grid.Column="2" Text="93" HorizontalTextAlignment="Center"/>
+            <Label Grid.Row="6" Grid.Column="3" Text="A+" HorizontalTextAlignment="Center"/>
+            <!--Total-->
+            <Label Grid.Row="7" Grid.Column="0" Text="Total" FontAttributes="Bold" Margin="10,15"/>
+            <Label Grid.Row="7" Grid.Column="1" Text="600" Margin="10,15" FontAttributes="Bold" HorizontalTextAlignment="Center"/>
+            <Label Grid.Row="7" Grid.Column="2" Text="516" Margin="10,15" FontAttributes="Bold" HorizontalTextAlignment="Center"/>
+            
+            <!--Total-->
+            <Label Grid.Row="8" Grid.Column="0" Text="Percentage" FontAttributes="Bold" Margin="10,10"/>
+            <Label Grid.Row="8" Grid.Column="3" Text="86.00%" Margin="10,10" FontAttributes="Bold" HorizontalTextAlignment="Center"/>
+            
+            <!--Total-->
+            <Label Grid.Row="9" Grid.Column="0" Text="Grade" FontAttributes="Bold" Margin="10,10"/>
+            <Label Grid.Row="9" Grid.Column="3" Text="A" Margin="10,10" FontAttributes="Bold" HorizontalTextAlignment="Center"/>
+            
+            <!--Total-->
+            <Label Grid.Row="10" Grid.Column="0" Text="Attendance" FontAttributes="Bold" Margin="10,10"/>
+            <Label Grid.Row="10" Grid.Column="3" Text="88%" Margin="10,10" FontAttributes="Bold" HorizontalTextAlignment="Center"/>
+        </Grid>
+            <Grid Grid.Row="4" ColumnDefinitions="*,*" ColumnSpacing="05">
+                <Button Grid.Column="0" Text="Downloard PDF"
+                        VerticalOptions="End" BackgroundColor="{DynamicResource SuccessColor}" 
+                        TextColor="{DynamicResource WhiteColor}" FontAttributes="Bold" FontSize="18" 
+                        Margin="20,10,20,20" HeightRequest="30"/>
+                <Button Grid.Column="1" Text="Share"
+                        VerticalOptions="End" BackgroundColor="{DynamicResource PrimaryColor}" 
+                        TextColor="{DynamicResource WhiteColor}" FontAttributes="Bold" FontSize="18" 
+                        Margin="20,10,20,20" HeightRequest="30"/>
+                
+            </Grid>
+    </Grid>
+    </ScrollView>
+</ContentPage>

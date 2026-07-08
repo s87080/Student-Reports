@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Student_Reports.AppPages.Students"
+             Title="Students"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{DynamicResource WhiteColor}">
+    <Grid RowDefinitions="auto,auto,auto">
+        <Grid Grid.Row="0" 
+              ColumnDefinitions="*,auto"                        
+              ColumnSpacing="20" 
+              BackgroundColor="{DynamicResource PrimaryColor}"
+              HeightRequest="50">
+            <!--<Image Source="leftarrow.png"
+                   HeightRequest="30"
+                   WidthRequest="20"
+                   Margin="20,0,0,0"
+                   VerticalOptions="Center"
+                   />-->
+            <Label Grid.Column="0"
+                   Text="Students" 
+                   HorizontalTextAlignment="Center" 
+                   VerticalOptions="Center"
+                   HorizontalOptions="Center"
+                   TextColor="{DynamicResource WhiteColor}"
+                   FontAttributes="Bold"
+                   FontSize="20"
+                   />
+            <Image Grid.Column="1" 
+                   Source="addstudents.png"
+                   HeightRequest="30"
+                   WidthRequest="20"
+                   VerticalOptions="Center"
+                   Margin="0,0,20,0"
+                   >
+                <Image.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnAddStudents"/>
+                </Image.GestureRecognizers>
+            </Image>
+        </Grid>
+        <Grid Grid.Row="1" 
+              Padding="20"
+              RowDefinitions="Auto,*">
+
+            <!-- Search Bar -->
+            <SearchBar
+                       x:Name="searchBar"
+                       Grid.Row="0"
+                       Placeholder="Search Student..."
+                       TextChanged="SearchBar_TextChanged"/>
+
+            <!-- Student List -->
+            <CollectionView
+                            x:Name="StudentCollection"
+                            Grid.Row="1"
+                            Margin="0,10,0,0">
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+
+                        <Border Margin="0,5"
+                                Padding="12"
+                                Stroke="#DDDDDD"
+                                StrokeThickness="1"
+                                StrokeShape="RoundRectangle 12"
+                                BackgroundColor="White">
+
+                            <Grid ColumnDefinitions="55,*,Auto"
+                                  ColumnSpacing="12">
+
+                                <!-- Profile Image -->
+                                <Border WidthRequest="48"
+                                        HeightRequest="48"
+                                        StrokeThickness="0"
+                                        StrokeShape="RoundRectangle 24">
+
+                                    <Image Source="{Binding Image}"
+                                           Aspect="AspectFill"/>
+                                </Border>
+
+                                <!-- Student Details -->
+                                <VerticalStackLayout Grid.Column="1"
+                                                     Spacing="2"
+                                                     VerticalOptions="Center">
+
+                                    <Label Text="{Binding Name}"
+                                           FontSize="17"
+                                           FontAttributes="Bold"
+                                           TextColor="{DynamicResource TextPrimaryColor}"/>
+
+                                    <Label Text="Class 10-A"
+                                           FontSize="12"
+                                           FontAttributes="Bold"
+                                           TextColor="{DynamicResource IconGrayColor}"/>
+
+                                    <Label FontSize="12"
+                                           FontAttributes="Bold"
+                                           TextColor="{DynamicResource IconGrayColor}">
+
+                                        <Label.FormattedText>
+                                            <FormattedString>
+                                                <Span Text="Roll No: "/>
+                                                <Span Text="{Binding RollNo}"
+                                                      FontAttributes="Bold"/>
+                                            </FormattedString>
+                                        </Label.FormattedText>
+
+                                    </Label>
+
+                                </VerticalStackLayout>
+
+                                <!-- Class Badge -->
+                                <Border Grid.Column="2"
+                                        Padding="10,4"
+                                        BackgroundColor="{DynamicResource WhiteColor}"
+                                        StrokeThickness="0"
+                                        StrokeShape="RoundRectangle 10"
+                                        VerticalOptions="Start">
+
+                                     <Label Text="{Binding Class}"
+                                            FontSize="16"
+                                            VerticalOptions="Center"
+                                            FontAttributes="Bold"
+                                            TextColor="{DynamicResource PrimaryColor}"/>
+                                </Border>
+                                <Grid.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnStudentTapped"/>
+                                </Grid.GestureRecognizers>
+
+                            </Grid>
+
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+
+            </CollectionView>
+
+        </Grid>
+    </Grid>
+</ContentPage>

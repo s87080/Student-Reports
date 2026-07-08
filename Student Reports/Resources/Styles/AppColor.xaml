@@ -1,0 +1,48 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Student_Reports.Resources.Styles.AppColor">
+     <!-- Primary Colors -->
+    <Color x:Key="PrimaryColor">#5147C3</Color>  <!--Header Color or Top color-->
+    <Color x:Key="PrimaryDarkColor">#4339B0</Color> 
+    <Color x:Key="PrimaryLightColor">#6A5AE0</Color>
+
+    <!-- Gradient Colors --><!--
+    <Color x:Key="GradientStartColor">#5A4ED9</Color>
+    <Color x:Key="GradientEndColor">#4A42B9</Color>-->
+
+    <!-- Background -->
+    <Color x:Key="BackgroundColor">#D4D4D4</Color> <!-- for background -->
+    <Color x:Key="WhiteColor">#FFFFFF</Color> <!-- for cards and containers -->
+
+
+    <!-- Border -->
+    <Color x:Key="BorderColor">#E8E8EE</Color> <!-- For border colors -->
+    <Color x:Key="DividerColor">#ECECEC</Color> <!-- For dividers and separators -->
+
+    <!-- Gray Shades -->
+    <Color x:Key="LightGrayColor">#F2F2F6</Color>
+    <Color x:Key="IconGrayColor">#7A7A7A</Color> <!-- For icons and secondary text -->
+    <Color x:Key="PlaceholderTextColor">#999999</Color> <!-- For placeholder text -->
+
+    <!-- Text -->
+    <Color x:Key="TextPrimaryColor">#222222</Color>  <!-- Main text color -->
+    <Color x:Key="TextSecondaryColor">#666666</Color> <!-- For less important text -->
+
+    <!-- Success -->
+    <Color x:Key="SuccessColor">#4CAF50</Color> <!-- For success messages and indicators -->
+    <Color x:Key="AttendanceGreenColor">#66C27A</Color> <!-- For attendance status -->
+
+    <!-- Error -->
+    <Color x:Key="ErrorColor">#EF5350</Color>   <!-- For error messages and indicators -->
+    <Color x:Key="AttendanceRedColor">#F16B6B</Color> <!--For Absent indicators-->
+
+    <!-- Warning -->
+    <Color x:Key="WarningColor">#F4B24D</Color> <!-- For Warning indicators -->
+    <Color x:Key="AttendanceColor">#F5B65A</Color> <!-- For Leave indicators -->
+    
+
+    <!-- Blue -->
+    <Color x:Key="BlueAccentColor">#4A90E2</Color> <!-- For links and accents -->
+    <Color x:Key="SkyBlueColor">#5BC0FF</Color> <!-- For Secondary Buttons and accents -->
+</ResourceDictionary>

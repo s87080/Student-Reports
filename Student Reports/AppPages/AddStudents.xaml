@@ -1,0 +1,335 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Student_Reports.AppPages.AddStudents"
+             Title="AddStudents"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{DynamicResource WhiteColor}">
+    <ScrollView>
+    <Grid RowDefinitions="auto,auto">
+        <Grid Grid.Row="0" 
+            ColumnDefinitions="auto,*,auto"                        
+            ColumnSpacing="20" 
+            BackgroundColor="{DynamicResource PrimaryColor}"
+            HeightRequest="50">
+            <Image Source="leftarrow.png"
+                 HeightRequest="30"
+                 WidthRequest="20"
+                 Margin="20,0,0,0"
+                 VerticalOptions="Center"
+                 />
+            <Label Grid.Column="1"
+                 Text="Add Students" 
+                 HorizontalTextAlignment="Center" 
+                 VerticalOptions="Center"
+                 HorizontalOptions="Center"
+                 TextColor="{DynamicResource WhiteColor}"
+                 FontAttributes="Bold"
+                 FontSize="20"
+                 />
+            <Image Grid.Column="2" 
+                 Source="checkblue.png"
+                 HeightRequest="30"
+                 WidthRequest="20"
+                 VerticalOptions="Center"
+                 Margin="0,0,20,0"
+                 >
+                <Image.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="Submit_Clicked"/>
+                </Image.GestureRecognizers>
+            </Image>
+        </Grid>
+        <Grid Grid.Row="1" RowDefinitions="auto,auto">
+            <AbsoluteLayout WidthRequest="90"
+                            HeightRequest="90"
+                            HorizontalOptions="Center"
+                            VerticalOptions="Center">
+
+                <!-- Profile Circle -->
+                <Border WidthRequest="80"
+                        HeightRequest="80"
+                        Stroke="#4F46E5"
+                        StrokeThickness="2"
+                        BackgroundColor="White"
+                        StrokeShape="RoundRectangle 40"
+                        AbsoluteLayout.LayoutBounds="0.5,0.5,80,80"
+                        AbsoluteLayout.LayoutFlags="PositionProportional">
+
+                    <Image Source="user.png"
+                           Aspect="AspectFit"
+                           Margin="12"/>
+                </Border>
+
+                <!-- Camera Button -->
+                <Border WidthRequest="28"
+                        HeightRequest="28"
+                        BackgroundColor="#4F46E5"
+                        Stroke="White"
+                        StrokeThickness="2"
+                        StrokeShape="RoundRectangle 14"
+                        AbsoluteLayout.LayoutBounds="1,1,22,48"
+                        AbsoluteLayout.LayoutFlags="PositionProportional">
+
+                    <Image Source="camera.png"
+                           WidthRequest="15"
+                           HeightRequest="15"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"/>
+                </Border>
+
+            </AbsoluteLayout>
+            <Grid Grid.Row="1"
+                  Padding="15"
+                  RowSpacing="12"
+                  ColumnSpacing="12"
+                  ColumnDefinitions="120,*"
+                  RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto">
+
+                <!-- Roll Number -->
+                <Label Grid.Row="0"
+                       Text="Roll Number"
+                       VerticalOptions="Center"
+                       FontSize="14"
+                       TextColor="{DynamicResource TextPrimaryColor}" />
+
+                <Border Grid.Row="0"
+                        Grid.Column="1"
+                        Stroke="{DynamicResource TextSecondaryColor}"
+                        StrokeShape="RoundRectangle 8"
+                        HeightRequest="42">
+                    <Entry Placeholder="Enter roll number"
+                           PlaceholderColor="{DynamicResource TextSecondaryColor}"
+                           TextColor="{DynamicResource TextPrimaryColor}"
+                           BackgroundColor="Transparent"
+                           Margin="10,0"/>
+                </Border>
+
+                <!-- Full Name -->
+                <Label Grid.Row="1"
+                       Text="Full Name"
+                       VerticalOptions="Center"
+                       FontSize="14"
+                       TextColor="{DynamicResource TextPrimaryColor}" />
+
+                <Border Grid.Row="1"
+                        Grid.Column="1"
+                        Stroke="{DynamicResource TextSecondaryColor}"
+                        StrokeShape="RoundRectangle 8"
+                        HeightRequest="42">
+                    <Entry Placeholder="Enter full name"
+                           PlaceholderColor="{DynamicResource TextSecondaryColor}"
+                           TextColor="{DynamicResource TextPrimaryColor}"
+                           BackgroundColor="Transparent"
+                           Margin="10,0"/>
+                </Border>
+
+                <!-- Father's Name -->
+                <Label  Grid.Row="2"
+                        Text="Father's Name"
+                        VerticalOptions="Center"
+                        FontSize="14"
+                        TextColor="{DynamicResource TextPrimaryColor}" />
+
+                <Border Grid.Row="2"
+                        Grid.Column="1"
+                        Stroke="{DynamicResource TextSecondaryColor}"
+                        StrokeShape="RoundRectangle 8"
+                        HeightRequest="42">
+                    <Entry Placeholder="Enter father's name"
+                           PlaceholderColor="{DynamicResource TextSecondaryColor}"
+                           TextColor="{DynamicResource TextPrimaryColor}"
+                           BackgroundColor="Transparent"
+                           Margin="10,0"/>
+                </Border>
+
+                <!-- Mother's Name -->
+                <Label Grid.Row="3"
+                       Text="Mother's Name"
+                       VerticalOptions="Center"
+                       FontSize="14"
+                       TextColor="{DynamicResource TextPrimaryColor}" />
+
+                <Border Grid.Row="3"
+                        Grid.Column="1"
+                        Stroke="{DynamicResource TextSecondaryColor}"
+                        StrokeShape="RoundRectangle 8"
+                        HeightRequest="42">
+                    <Entry Placeholder="Enter mother's name"
+                           PlaceholderColor="{DynamicResource TextSecondaryColor}"
+                           TextColor="{DynamicResource TextPrimaryColor}"
+                           BackgroundColor="Transparent"
+                           Margin="10,0"/>
+                </Border>
+
+                <!-- Date of Birth -->
+                <Label  Grid.Row="4"
+                        Text="Date of Birth"
+                        VerticalOptions="Center"
+                        FontSize="14"
+                        TextColor="{DynamicResource TextPrimaryColor}" />
+
+                <Border Grid.Row="4"
+                        Grid.Column="1"
+                        Stroke="{DynamicResource TextSecondaryColor}"
+                        StrokeShape="RoundRectangle 8"
+                        HeightRequest="42">
+
+                    <Grid ColumnDefinitions="*,Auto">
+
+                        <DatePicker Format="dd/MM/yyyy"
+                        TextColor="{DynamicResource TextPrimaryColor}"
+                        BackgroundColor="Transparent"/>
+
+                        <Image Grid.Column="1"
+                               Source="calendar.png"
+                               WidthRequest="18"
+                               HeightRequest="18"
+                               Margin="10"
+                               VerticalOptions="Center"/>
+                    </Grid>
+                </Border>
+
+                <!-- Gender -->
+                <Label Grid.Row="5"
+                       Text="Gender"
+                       VerticalOptions="Center"
+                       FontSize="14"
+                       TextColor="{DynamicResource TextPrimaryColor}" />
+
+                <Grid Grid.Row="5"
+                      Grid.Column="1"
+                      ColumnDefinitions="Auto,Auto"
+                      ColumnSpacing="20">
+
+                    <!-- Male -->
+                    <Grid ColumnDefinitions="Auto,Auto"
+                          ColumnSpacing="-8">
+
+                        <RadioButton Grid.Column="0"
+                                     GroupName="Gender"
+                                     IsChecked="True"/>
+
+                        <Label Grid.Column="1"
+                               Text="Male"
+                               VerticalOptions="Center"
+                               TextColor="{DynamicResource TextPrimaryColor}"/>
+
+                    </Grid>
+
+                    <!-- Female -->
+                    <Grid Grid.Column="1"
+                          ColumnDefinitions="Auto,Auto"
+                          ColumnSpacing="-8">
+
+                        <RadioButton Grid.Column="0"
+                                     GroupName="Gender"/>
+
+                        <Label Grid.Column="1"
+                               Text="Female"
+                               VerticalOptions="Center"
+                               TextColor="{DynamicResource TextPrimaryColor}"/>
+
+                    </Grid>
+
+                </Grid>
+
+                <!-- Class -->
+                <Label Grid.Row="6"
+                       Text="Class"
+                       VerticalOptions="Center"
+                       FontSize="14"
+                       TextColor="{DynamicResource TextPrimaryColor}" />
+
+                <Border Grid.Row="6"
+                        Grid.Column="1"
+                        Stroke="{DynamicResource TextSecondaryColor}"
+                        StrokeShape="RoundRectangle 8"
+                        HeightRequest="42">
+                    <Picker Title="Select class"
+                            TitleColor="{DynamicResource TextSecondaryColor}"
+                            TextColor="{DynamicResource TextPrimaryColor}"
+                            BackgroundColor="Transparent"/>
+                </Border>
+
+                <!-- Section -->
+                <Label Grid.Row="7"
+                       Text="Section"
+                       VerticalOptions="Center"
+                       FontSize="14"
+                       TextColor="{DynamicResource TextPrimaryColor}" />
+
+                <Border Grid.Row="7"
+                        Grid.Column="1"
+                        Stroke="{DynamicResource TextSecondaryColor}"
+                        StrokeShape="RoundRectangle 8"
+                        HeightRequest="42">
+                    <Picker Title="Select section"
+                            TitleColor="{DynamicResource TextSecondaryColor}"
+                            TextColor="{DynamicResource TextPrimaryColor}"
+                            BackgroundColor="Transparent"/>
+                </Border>
+
+                <!-- Mobile Number -->
+                <Label Grid.Row="8"
+                       Text="Mobile Number"
+                       VerticalOptions="Center"
+                       FontSize="14"
+                       TextColor="{DynamicResource TextPrimaryColor}" />
+
+                <Border Grid.Row="8"
+                        Grid.Column="1"
+                        Stroke="{DynamicResource TextSecondaryColor}"
+                        StrokeShape="RoundRectangle 8"
+                        HeightRequest="42">
+                    <Entry Placeholder="Enter mobile number"
+                           PlaceholderColor="{DynamicResource TextSecondaryColor}"
+                           Keyboard="Telephone"
+                           TextColor="{DynamicResource TextPrimaryColor}"
+                           BackgroundColor="Transparent"
+                           Margin="10,0"/>
+                </Border>
+
+                <!-- Email -->
+                <Label Grid.Row="9"
+                       Text="Email"
+                       VerticalOptions="Center"
+                       FontSize="14"
+                       TextColor="{DynamicResource TextPrimaryColor}" />
+
+                <Border Grid.Row="9"
+                        Grid.Column="1"
+                        Stroke="{DynamicResource TextSecondaryColor}"
+                        StrokeShape="RoundRectangle 8"
+                        HeightRequest="42">
+                    <Entry Placeholder="Enter email"
+                           PlaceholderColor="{DynamicResource TextSecondaryColor}"
+                           Keyboard="Email"
+                           TextColor="{DynamicResource TextPrimaryColor}"
+                           BackgroundColor="Transparent"
+                           Margin="10,0"/>
+                </Border>
+
+                <!-- Address -->
+                <Label Grid.Row="10"
+                       Text="Address"
+                       VerticalOptions="Start"
+                       FontSize="14"
+                       TextColor="{DynamicResource TextPrimaryColor}" />
+
+                <Border Grid.Row="10"
+                        Grid.Column="1"
+                        Stroke="{DynamicResource TextSecondaryColor}"
+                        StrokeShape="RoundRectangle 8"
+                        HeightRequest="80">
+                    <Editor Placeholder="Enter address"
+                            PlaceholderColor="{DynamicResource TextSecondaryColor}"
+                            TextColor="{DynamicResource TextPrimaryColor}"
+                            BackgroundColor="Transparent"
+                            Margin="10,5"/>
+                </Border>
+
+            </Grid>
+        </Grid>
+    </Grid>
+    </ScrollView>
+</ContentPage>

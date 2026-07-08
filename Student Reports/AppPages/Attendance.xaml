@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Student_Reports.AppPages.Attendance"
+             Title="Attendance"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{DynamicResource WhiteColor}">
+    <Grid RowDefinitions="auto,auto,auto,*">
+        <Grid Grid.Row="0" 
+              ColumnDefinitions="auto,*"                        
+              ColumnSpacing="20" 
+              BackgroundColor="{DynamicResource PrimaryColor}"
+              HeightRequest="50">
+            <Image Grid.Column="0" Source="leftarrow.png"
+                   HeightRequest="30"
+                   WidthRequest="20"
+                   Margin="20,0,0,0"
+                   VerticalOptions="Center">
+                <!--<Image.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnBackTapped"/>
+                </Image.GestureRecognizers>-->
+            </Image>
+            <Label Grid.Column="1"
+                   Text="Mark Attendance" 
+                   HorizontalTextAlignment="Center" 
+                   VerticalOptions="Center"
+                   HorizontalOptions="Center"
+                   TextColor="{DynamicResource WhiteColor}"
+                   FontAttributes="Bold"
+                   FontSize="20"
+            />
+            <!--<Image Grid.Column="1" 
+            Source="addstudents.png"
+            HeightRequest="30"
+            WidthRequest="20"
+            VerticalOptions="Center"
+            Margin="0,0,20,0"
+            >
+             <Image.GestureRecognizers>
+                 <TapGestureRecognizer Tapped="OnAddStudents"/>
+             </Image.GestureRecognizers>
+         </Image>-->
+        </Grid>
+        <Grid Grid.Row="1" RowDefinitions="auto,auto,auto">
+            <Grid RowDefinitions="auto,auto" Padding="20" RowSpacing="8">
+                <Label Text="Select Class" TextColor="{DynamicResource TextPrimaryColor}"/>
+                <Grid Grid.Row="1" ColumnDefinitions="*,auto">
+                    <Label Text="Class 10-A"  TextColor="{DynamicResource TextPrimaryColor}" FontAttributes="Bold"
+                           FontSize="18" Padding="20,0"/>
+                    <Image Source="down.png" HeightRequest="18" WidthRequest="18" HorizontalOptions="End"> 
+                        
+                    </Image>
+                </Grid>
+            </Grid>
+            <Grid Grid.Row="1" RowDefinitions="auto,auto" Padding="20,0" RowSpacing="8">
+                <Label Text="Select Date" TextColor="{DynamicResource TextPrimaryColor}"/>
+                <Grid Grid.Row="1" ColumnDefinitions="*,auto">
+                    <Label Text="04 June 2026"  TextColor="{DynamicResource TextPrimaryColor}" FontAttributes="Bold"
+                           FontSize="18" Padding="20,0"/>
+                    <Image Source="calendar.png" HeightRequest="18" WidthRequest="18" HorizontalOptions="End"> 
+                        
+                    </Image>
+                </Grid>
+            </Grid>
+            <Label Padding="20" Grid.Row="2" Text="Total Students: 30" FontAttributes="Bold" FontSize="22"/>
+        </Grid>
+        <ScrollView Grid.Row="2">
+        <CollectionView Grid.Row="2" ItemsSource="{Binding AllTotalStudents}" Margin="20,0,20,0">
+            <CollectionView.Header>
+                <Grid ColumnDefinitions="80,*,100"
+                      Padding="10,0"
+                      >
+
+                    <Label Text="Roll No"
+                           FontAttributes="Bold"
+                           FontSize="18"/>
+
+                    <Label Grid.Column="1"
+                           Text="Student Name"
+                           FontAttributes="Bold"
+                           FontSize="18"/>
+
+                    <Label Grid.Column="2"
+                           Text="Status"
+                           HorizontalOptions="Start"
+                           FontAttributes="Bold"
+                           FontSize="18"/>
+
+                </Grid>
+            </CollectionView.Header>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid ColumnDefinitions="80,*,100" Padding="10,5">
+                        <Label Grid.Column="0" FontAttributes="Bold" FontSize="18" Text="{Binding RollNo}" TextColor="{DynamicResource TextPrimaryColor}"/>
+                        <Label Grid.Column="1" FontAttributes="Bold" FontSize="18" Text="{Binding StudentName}" TextColor="{DynamicResource TextPrimaryColor}"/>
+                        <Grid Grid.Column="2" ColumnDefinitions="*,auto">
+                            <Label Grid.Column="0" FontAttributes="Bold" FontSize="18" TextColor="{Binding StatusColor}" Text="{Binding Status}"/>
+                            <Label Grid.Column="1" VerticalOptions="Center" HorizontalTextAlignment="Start" FontSize="18" Text="{Binding button}" TextColor="{DynamicResource TextPrimaryColor}"/>
+
+                        </Grid>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+        </ScrollView>
+        <Button Grid.Row="3" Clicked="Saaave" Text="Save Attendance"
+                VerticalOptions="End" BackgroundColor="{DynamicResource PrimaryColor}" 
+                TextColor="{DynamicResource WhiteColor}" FontAttributes="Bold" FontSize="18" 
+                Margin="20,10,20,20" HeightRequest="50"/>
+
+    </Grid>
+</ContentPage>

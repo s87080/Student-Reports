@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Student_Reports.AppPages.Dashboard"
+             Title="Dashboard"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{DynamicResource WhiteColor}">
+    <ScrollView>
+    <Grid RowDefinitions="auto,auto,auto,auto,auto">
+        <!--Header 00-->
+        <Grid Grid.Row="0" 
+              ColumnDefinitions="auto,*,auto" 
+              ColumnSpacing="20" 
+              BackgroundColor="{DynamicResource PrimaryColor}"
+              HeightRequest="50">
+            <Image Source="list.png"
+                   HeightRequest="30"
+                   WidthRequest="20"
+                   Margin="20,0,0,0"
+                   VerticalOptions="Center"
+                   />
+            <Label Grid.Column="1"
+                   Text="Dashboard" 
+                   HorizontalTextAlignment="Center" 
+                   VerticalOptions="Center"
+                   TextColor="{DynamicResource WhiteColor}"
+                   FontAttributes="Bold"
+                   FontSize="20"
+                   />
+            <Image Grid.Column="2" 
+                   Source="notification.png"
+                   HeightRequest="30"
+                   WidthRequest="20"
+                   VerticalOptions="Center"
+                   Margin="0,0,20,0"
+                   />
+        </Grid>
+        <!--MAIN 01-->
+        <Grid Grid.Row="1" ColumnDefinitions="*,auto" Padding="20">
+            <Grid RowDefinitions="auto,auto">
+                <Label Text="Welcome, Admin"
+                       TextColor="{DynamicResource PrimaryColor}"
+                       FontSize="30"
+                       FontAttributes="Bold"/>
+                <Label Grid.Row="1"
+                       Text="Student Management System"
+                       TextColor="{DynamicResource TextPrimaryColor}"/>
+            </Grid>
+            <Image Grid.Column="1"
+                   Source="education.png"
+                   HeightRequest="55"
+                   Margin="0,0,10,0"
+                   VerticalOptions="Center"/>
+        </Grid>
+        <!--Categories 02-->
+        <Grid Grid.Row="2"  RowDefinitions="auto,auto"  RowSpacing="30">
+            <Grid Grid.Row='0' ColumnDefinitions="*,*" ColumnSpacing="60">
+                <Grid Grid.Column="0" RowDefinitions="*,*,*" RowSpacing="5">
+                    <Image Source="group.png"
+                           HeightRequest="35"/>
+                    <Label Grid.Row="1"
+                           Text="120"
+                           TextColor="{DynamicResource TextPrimaryColor}"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center"/>
+                    <Label Grid.Row="2"
+                           Text="Total Students"
+                           TextColor="{DynamicResource TextPrimaryColor}"
+                           FontSize="15"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center"/>
+
+                </Grid>
+                <Grid Grid.Column="1" RowDefinitions="*,*,*" RowSpacing="5">
+                    <Image Source="school.png"
+                           HeightRequest="35"/>
+                    <Label Grid.Row="1"
+                           Text="120"
+                           TextColor="{DynamicResource TextPrimaryColor}"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center"/>
+                    <Label Grid.Row="2"
+                           Text="Total Classes"
+                           TextColor="{DynamicResource TextPrimaryColor}"
+                           FontSize="15"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center"/>
+
+                </Grid>
+            </Grid>
+            <Grid Grid.Row="1" ColumnDefinitions="*,*" ColumnSpacing="60">
+                <Grid Grid.Column="0" RowDefinitions="*,*,*" RowSpacing="5"  >
+                    <Image Source="check.png"
+                           HeightRequest="35"/>
+                   
+                    <Label Grid.Row="1"
+                           Text="Present Today"
+                           TextColor="{DynamicResource TextPrimaryColor}"
+                           FontSize="15"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center"/>
+
+                </Grid>
+                <Grid Grid.Column="1" RowDefinitions="*,*,*" RowSpacing="5" >
+                    <Image Source="delete.png"
+                           HeightRequest="35"/>
+                  
+                    <Label Grid.Row="1"
+                           Text="Absent Today"
+                           TextColor="{DynamicResource TextPrimaryColor}"
+                           FontSize="15"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center"/>
+
+                </Grid>
+            </Grid>
+        </Grid>
+        <!--Average 03-->
+        <Grid Grid.Row="3" ColumnDefinitions="*,auto" Padding="20,30">
+            <Grid RowDefinitions="auto,auto">
+                <Label Text="Average Marks"
+                       FontAttributes="Bold"
+                       FontSize="18"
+                       TextColor="{DynamicResource TextPrimaryColor}"/>
+                <Label Grid.Row="1" 
+                       Text="75.55%"
+                       FontSize="22"
+                       FontAttributes="Bold"
+                       TextColor="{DynamicResource TextPrimaryColor}"/>
+            </Grid>
+            <Image Grid.Column="1"
+                   Source="groth.png"
+                   HeightRequest="30"
+                   WidthRequest="70"/>
+
+        </Grid>
+        <!--Recent Activities 04-->
+        <Grid Grid.Row="4" Padding="20,0" RowDefinitions="auto,auto">
+            <Label Text="Recent Activities"
+                   TextColor="{DynamicResource TextPrimaryColor}"
+                   FontAttributes="Bold" 
+                   FontSize="18"/>
+            <CollectionView Grid.Row="1" ItemsSource="{Binding Activities}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid Padding="0,10" RowDefinitions="Auto,Auto,Auto" RowSpacing="0" >
+                            <Grid ColumnDefinitions="Auto,*" Grid.Row="0" ColumnSpacing="15">
+                                <Image Source="{Binding Image}" HeightRequest="40" Grid.Column="0"/>
+                                <Grid RowDefinitions="auto,auto" Grid.Column="1" VerticalOptions="Center" RowSpacing="2">
+                                    <Label Text="{Binding Title}" TextColor="{DynamicResource TextPrimaryColor}" FontAttributes="Bold" FontSize="15"/>
+                                    <Label Grid.Row="1" Text="{Binding SubTitle}" TextColor="{DynamicResource TextPrimaryColor}"/>
+                                </Grid>
+                            </Grid>
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </Grid>
+    </Grid>
+    </ScrollView>
+</ContentPage>

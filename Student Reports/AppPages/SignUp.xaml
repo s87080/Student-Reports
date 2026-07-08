@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Student_Reports.AppPages.SignUp"
+             Title="SignUp"
+             Shell.NavBarIsVisible="False"
+             Shell.TabBarIsVisible="False"
+             BackgroundColor="{DynamicResource WhiteColor}">
+             
+    <Grid RowDefinitions="Auto,*">
+        <Label Text="Create Account"
+               TextColor="{DynamicResource PrimaryColor}"
+               FontSize="30" 
+               VerticalOptions="Center"
+               HorizontalOptions="Center"
+               Margin="40"
+               />
+
+        <Border Grid.Row="1" StrokeThickness="0" BackgroundColor="{DynamicResource BackgroundColor}" Padding="15,10">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="70,70,0,0"/>
+            </Border.StrokeShape>
+            <ScrollView>
+                <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto" Padding="30" RowSpacing="15">
+                    <Grid Grid.Row="0" RowDefinitions="Auto,Auto" RowSpacing="8">
+                        <Label Text="Full Name"
+                               TextColor="{DynamicResource TextPrimaryColor}"/>
+                        <Frame Grid.Row="1"
+                               BorderColor="{DynamicResource BorderColor}" 
+                               BackgroundColor="{DynamicResource LightGrayColor}" 
+                               Padding="20,0,20,0" 
+                               CornerRadius="30">
+
+                            <Entry Placeholder="example@example.com" 
+                                   PlaceholderColor="{StaticResource PlaceholderTextColor}" 
+                                   TextColor="{DynamicResource TextPrimaryColor}"/>
+                        </Frame>
+                    </Grid>
+                    <Grid Grid.Row="1" RowDefinitions="Auto,Auto" RowSpacing="8">
+                        <Label Text="Email" TextColor="{DynamicResource TextPrimaryColor}"/>
+                        <Frame Grid.Row="1" Padding="20,0,20,0" 
+                               CornerRadius="30"
+                               BorderColor="{DynamicResource BorderColor}" 
+                               BackgroundColor="{DynamicResource LightGrayColor}">
+
+                            <Entry Placeholder="example@gmail.com" 
+                                   PlaceholderColor="{DynamicResource PlaceholderTextColor}" 
+                                   Keyboard="Email" 
+                                   TextColor="{DynamicResource TextPrimaryColor}"/>
+                        </Frame>
+                    </Grid>
+                    <Grid Grid.Row="2"
+                          RowDefinitions="Auto,Auto"
+                          RowSpacing="8">
+
+                        <Label Text="Mobile Number"
+                               TextColor="{DynamicResource TextPrimaryColor}" 
+                               />
+
+                        <Frame Grid.Row="1"
+                               Padding="15,0"
+                               CornerRadius="30"
+                               HasShadow="False"
+                               BorderColor="{DynamicResource BorderColor}"
+                               BackgroundColor="{DynamicResource LightGrayColor}"
+                               HeightRequest="50">
+
+                            <Grid ColumnDefinitions="Auto,*"
+                                  ColumnSpacing="8"
+                                  VerticalOptions="Center">
+
+                                <!-- Fixed Country Code -->
+                                <Label Grid.Column="0"
+                                       Text="+91"
+                                       VerticalOptions="Center"
+                                       FontSize="16"
+                                       FontAttributes="Bold"
+                                       TextColor="{DynamicResource TextPrimaryColor}" 
+                                       />
+
+                                <!-- Mobile Number Entry -->
+                                <Entry Grid.Column="1"
+                                       Placeholder=" 0123 456 789"
+                                       PlaceholderColor="{StaticResource PlaceholderTextColor}"
+                                       Keyboard="Numeric"
+                                       TextColor="{DynamicResource TextPrimaryColor}"
+                                       BackgroundColor="Transparent"
+                                       VerticalOptions="Center"
+                                       />
+
+                            </Grid>
+
+                        </Frame>
+
+                    </Grid>
+                    <Grid Grid.Row="3" RowDefinitions="Auto,Auto" RowSpacing="8">
+                        <Label Text="Date of Birth" TextColor="{DynamicResource TextPrimaryColor}"/>
+                        <Frame Grid.Row="1" 
+                               Padding="20,0,20,0" 
+                               BorderColor="{DynamicResource BorderColor}" 
+                               BackgroundColor="{DynamicResource LightGrayColor}"
+                               CornerRadius="30">
+
+                            <Entry Placeholder="DD/MM/YYYY" 
+                                   PlaceholderColor="{StaticResource PlaceholderTextColor}" 
+                                   Keyboard="Date" 
+                                   TextColor="{DynamicResource TextPrimaryColor}"/>
+                        </Frame>
+                    </Grid>
+                    <Grid Grid.Row="4" RowDefinitions="Auto,Auto" RowSpacing="8">
+                        <Label Text="Password" TextColor="{DynamicResource TextPrimaryColor}"/>
+                        <Frame Grid.Row="1" 
+                               Padding="20,0,20,0" 
+                               CornerRadius="30"
+                               BorderColor="{DynamicResource BorderColor}" 
+                               BackgroundColor="{DynamicResource LightGrayColor}">
+
+                            <Entry Placeholder="******" 
+                                   PlaceholderColor="{StaticResource PlaceholderTextColor}" 
+                                   IsPassword="True"
+                                   TextColor="{DynamicResource TextPrimaryColor}"/>
+                        </Frame>
+
+                    </Grid>
+                    <Grid Grid.Row="5" RowDefinitions="Auto,Auto" RowSpacing="8">
+                        <Label Text="Confirm Password" TextColor="{DynamicResource TextPrimaryColor}"/>
+                        <Frame Grid.Row="1" Padding="20,0,20,0" 
+                               CornerRadius="30"
+                               BorderColor="{DynamicResource BorderColor}" 
+                               BackgroundColor="{DynamicResource LightGrayColor}">
+
+                            <Entry Placeholder="******" 
+                                   PlaceholderColor="{StaticResource PlaceholderTextColor}" 
+                                   Keyboard="Password" 
+                                   TextColor="{DynamicResource TextPrimaryColor}"/>
+                        </Frame>
+
+                    </Grid>
+                    <Grid Grid.Row="6" RowDefinitions="Auto,Auto,Auto" RowSpacing="18">
+                        <Grid Grid.Row="0" RowDefinitions="Auto,Auto">
+                            <Label Text="By continuing, you agree to " TextColor="{DynamicResource TextPrimaryColor}" FontSize="12" HorizontalTextAlignment="Center"/>
+                            <Label Grid.Row="1" HorizontalOptions="Center">
+                                <Label.FormattedText>
+                                    <FormattedString>
+                                        <Span Text="Term of use" TextColor="{DynamicResource TextPrimaryColor}" FontAttributes="Bold" FontSize="12"/>
+                                        <Span Text=" and " TextColor="{DynamicResource TextPrimaryColor}" FontSize="12"/>
+                                        <Span Text="Privacy Policy" TextColor="{DynamicResource TextPrimaryColor}" FontAttributes="Bold" FontSize="12"/>
+
+                                    </FormattedString>
+                                </Label.FormattedText>
+                            </Label>
+                        </Grid>
+
+                        <Button Grid.Row="1"
+                                Text="Sign Up"
+                                CornerRadius="20"
+                                Padding="60,0"
+                                TextColor="{DynamicResource WhiteColor}"
+                                BackgroundColor="{DynamicResource PrimaryColor}"
+                                FontAttributes="Bold"
+                                FontSize="18"
+                                HorizontalOptions="Center"
+                                Clicked="SignUpToSignIn"
+                      
+                      />
+
+                        <Label Grid.Row="2" HorizontalOptions="Center">
+                            <Label.FormattedText>
+                                <FormattedString>
+                                    <Span Text="Alredy have an account?" 
+                                          TextColor="{DynamicResource TextPrimaryColor}"
+                                          FontSize="12"/>
+                                    <Span Text=" Log In" 
+                                          TextColor="{DynamicResource PrimaryColor}" 
+                                          FontAttributes="Bold" FontSize="12"/>
+
+                                </FormattedString>
+                            </Label.FormattedText>
+                        </Label>
+                    </Grid>
+
+
+                </Grid>
+            </ScrollView>
+        </Border>
+
+
+    </Grid>
+
+</ContentPage>

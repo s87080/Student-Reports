@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Student_Reports.AppPages.StudentProfile"
+             Title="StudentProfile"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{DynamicResource WhiteColor}">
+    <Grid RowDefinitions="auto,auto,auto">
+        <Grid Grid.Row="0" 
+          ColumnDefinitions="auto,*"                        
+          ColumnSpacing="20" 
+          BackgroundColor="{DynamicResource PrimaryColor}"
+          HeightRequest="50">
+            <Image Grid.Column="0" Source="leftarrow.png"
+               HeightRequest="30"
+               WidthRequest="20"
+               Margin="20,0,0,0"
+               VerticalOptions="Center"
+               >
+                <Image.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnBackTapped"/>
+                </Image.GestureRecognizers>
+            </Image>
+            <Label Grid.Column="1"
+               Text="Students Profile" 
+               HorizontalTextAlignment="Center" 
+               VerticalOptions="Center"
+               HorizontalOptions="Center"
+               TextColor="{DynamicResource WhiteColor}"
+               FontAttributes="Bold"
+               FontSize="20"
+               />
+            <!--<Image Grid.Column="1" 
+               Source="addstudents.png"
+               HeightRequest="30"
+               WidthRequest="20"
+               VerticalOptions="Center"
+               Margin="0,0,20,0"
+               >
+                <Image.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnAddStudents"/>
+                </Image.GestureRecognizers>
+            </Image>-->
+        </Grid>
+        <Grid Grid.Row="1" Padding="20" RowDefinitions="auto,auto">
+            <Border Grid.Row="0"
+                    Stroke="{DynamicResource WhiteColor}"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 15"
+                    BackgroundColor="{DynamicResource WhiteColor}">
+
+                <Grid RowDefinitions="Auto"
+                      Padding="15">
+                    <!-- Top Section -->
+                    <Grid Grid.Row="0"
+                          ColumnDefinitions="Auto,*,Auto"
+                          ColumnSpacing="15">
+
+                        <!-- Student Image -->
+                        <Frame WidthRequest="90"
+                               HeightRequest="90"
+                               CornerRadius="10"
+                               Padding="0"
+                               HasShadow="False"
+                               IsClippedToBounds="True">
+
+                            <Image Source="user.png"
+                                   Aspect="AspectFill"/>
+                        </Frame>
+
+                        <!-- Name & Class -->
+                        <Grid Grid.Column="1"
+                              RowDefinitions="Auto,Auto,Auto"
+                              RowSpacing="5"
+                              VerticalOptions="Center">
+
+                            <Label Text="Aarav Sharma"
+                                   FontSize="22"
+                                   FontAttributes="Bold"
+                                   TextColor="Black"/>
+
+                            <Label Grid.Row="1"
+                                   Text="Roll No: 101"
+                                   FontSize="14"
+                                   TextColor="Gray"/>
+
+                            <Border Grid.Row="2"
+                                    BackgroundColor="#4F46E5"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 8"
+                                    Padding="12,4">
+
+                                <Label  Text="Class 10-A"
+                                        HorizontalOptions="Center"
+                                        TextColor="White"
+                                        FontAttributes="Bold"/>
+                            </Border>
+
+                        </Grid>
+
+                        <!-- Badge --><!--
+                        <Frame Grid.Column="2"
+                               WidthRequest="28"
+                               HeightRequest="28"
+                               CornerRadius="14"
+                               BackgroundColor="#4F46E5"
+                               Padding="0"
+                               VerticalOptions="Center">
+
+                            <Label Text="3"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center"
+                                   TextColor="White"
+                                   FontSize="13"
+                                   FontAttributes="Bold"/>
+                        </Frame>-->
+
+                    </Grid>
+
+                  
+                </Grid>
+               
+            </Border>
+            <!-- Details -->
+            <Grid Grid.Row="1"
+                  Padding="0,20"
+                  RowSpacing="20"
+                  RowDefinitions="auto,auto,auto,auto, auto,auto,auto,auto">
+                <!--FATHER-->
+                <Grid Grid.Row="0" ColumnDefinitions="auto,*,auto" ColumnSpacing="10">
+                    <Image Source="user.png" HeightRequest="18" WidthRequest="18"/>
+                    <Label Grid.Column="1" Text="Father's Name" FontAttributes="Bold" FontSize="18" TextColor="{DynamicResource TextPrimaryColor}"/>
+                    <Label Grid.Column="2" Text="Rajesh Sharma" FontSize="18" TextColor="{DynamicResource TextPrimaryColor}"/>
+                </Grid>
+                <!--MOTHER-->
+                <Grid Grid.Row="1" ColumnDefinitions="auto,*,auto" ColumnSpacing="10">
+                    <Image Source="mother.png" HeightRequest="18" WidthRequest="18"/>
+                    <Label Grid.Column="1" Text="Mother's Name" FontAttributes="Bold" FontSize="18" TextColor="{DynamicResource TextPrimaryColor}"/>
+                    <Label Grid.Column="2" Text="Sunita Sharma" FontSize="18" TextColor="{DynamicResource TextPrimaryColor}"/>
+                </Grid>
+                <!--Date of Birth-->
+                <Grid Grid.Row="2" ColumnDefinitions="auto,*,auto" ColumnSpacing="10">
+                    <Image Source="calendarbbb.png" HeightRequest="18" WidthRequest="18"/>
+                    <Label Grid.Column="1" Text="Date of Birth" FontAttributes="Bold" FontSize="18" TextColor="{DynamicResource TextPrimaryColor}"/>
+                    <Label Grid.Column="2" Text="15/08/2010" FontSize="18" TextColor="{DynamicResource TextPrimaryColor}"/>
+                </Grid>
+                <!--GENDER-->
+                <Grid Grid.Row="3" ColumnDefinitions="auto,*,auto" ColumnSpacing="10">
+                    <Image Source="gender.png" HeightRequest="18" WidthRequest="18"/>
+                    <Label Grid.Column="1" Text="Gender" FontAttributes="Bold" FontSize="18" TextColor="{DynamicResource TextPrimaryColor}"/>
+                    <Label Grid.Column="2" Text="Male" FontSize="18" TextColor="{DynamicResource TextPrimaryColor}"/>
+                </Grid>
+                <!--MOBILE NO.-->
+                <Grid Grid.Row="4" ColumnDefinitions="auto,*,auto" ColumnSpacing="10">
+                    <Image Source="call.png" HeightRequest="18" WidthRequest="18"/>
+                    <Label Grid.Column="1" Text="Mobile No." FontAttributes="Bold" FontSize="18" TextColor="{DynamicResource TextPrimaryColor}"/>
+                    <Label Grid.Column="2" Text="9876543210" FontSize="18" TextColor="{DynamicResource TextPrimaryColor}"/>
+                </Grid>
+                <!--EMAIL-->
+                <Grid Grid.Row="5" ColumnDefinitions="auto,*,auto" ColumnSpacing="10">
+                    <Image Source="mail.png" HeightRequest="18" WidthRequest="18"/>
+                    <Label Grid.Column="1" Text="Email" FontAttributes="Bold" FontSize="18" TextColor="{DynamicResource TextPrimaryColor}"/>
+                    <Label Grid.Column="2" Text="aarav@example.com" FontSize="18" TextColor="{DynamicResource TextPrimaryColor}"/>
+                </Grid>
+                <!--ADDRESS-->
+                <Grid Grid.Row="6" ColumnDefinitions="auto,*,auto" ColumnSpacing="10">
+                    <Image Source="location.png" HeightRequest="18" WidthRequest="18"/>
+                    <Label Grid.Column="1" Text="Address" FontAttributes="Bold" FontSize="18" TextColor="{DynamicResource TextPrimaryColor}"/>
+                    <Label Grid.Column="2" Text="Main Street, Anytown, USA" FontSize="18" TextColor="{DynamicResource TextPrimaryColor}"/>
+                </Grid>
+                <!--Addmission Date-->
+                <Grid Grid.Row="7" ColumnDefinitions="auto,*,auto" ColumnSpacing="10">
+                    <Image Source="calendarbbb.png" HeightRequest="18" WidthRequest="18"/>
+                    <Label Grid.Column="1" Text="Addmission Date" FontAttributes="Bold" FontSize="18" TextColor="{DynamicResource TextPrimaryColor}"/>
+                    <Label Grid.Column="2" Text="15 Jun 2023" FontSize="18" TextColor="{DynamicResource TextPrimaryColor}"/>
+                </Grid>
+            </Grid>
+
+        </Grid>
+    </Grid>
+
+</ContentPage>
