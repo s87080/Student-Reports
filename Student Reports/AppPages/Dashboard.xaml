@@ -4,37 +4,39 @@
              x:Class="Student_Reports.AppPages.Dashboard"
              Title="Dashboard"
              Shell.NavBarIsVisible="False"
+             NavigationPage.HasNavigationBar="False"
              BackgroundColor="{DynamicResource WhiteColor}">
     <ScrollView>
     <Grid RowDefinitions="auto,auto,auto,auto,auto">
         <!--Header 00-->
         <Grid Grid.Row="0" 
-              ColumnDefinitions="auto,*,auto" 
+              ColumnDefinitions="50,*,50" 
               ColumnSpacing="20" 
               BackgroundColor="{DynamicResource PrimaryColor}"
-              HeightRequest="50">
-            <Image Source="list.png"
-                   HeightRequest="30"
-                   WidthRequest="20"
-                   Margin="20,0,0,0"
-                   VerticalOptions="Center"
+              HeightRequest="50"
+              Padding="20,0">
+                <Grid Grid.Column="0"/>
+                <Label Grid.Column="1"
+                       Text="Dashboard" 
+                       HorizontalTextAlignment="Center" 
+                       VerticalOptions="Center"
+                       TextColor="{DynamicResource WhiteColor}"
+                       FontAttributes="Bold"
+                       FontSize="20"
                    />
-            <Label Grid.Column="1"
-                   Text="Dashboard" 
-                   HorizontalTextAlignment="Center" 
-                   VerticalOptions="Center"
-                   TextColor="{DynamicResource WhiteColor}"
-                   FontAttributes="Bold"
-                   FontSize="20"
-                   />
-            <Image Grid.Column="2" 
-                   Source="notification.png"
-                   HeightRequest="30"
-                   WidthRequest="20"
-                   VerticalOptions="Center"
-                   Margin="0,0,20,0"
-                   />
-        </Grid>
+                <Image Grid.Column="2" 
+                       Source="notification.png"
+                       HeightRequest="25"
+                       WidthRequest="20"
+                       VerticalOptions="Center"
+                       Margin="0"
+                       HorizontalOptions="Center">
+
+                    <Image.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="Notification"/>
+                    </Image.GestureRecognizers>
+                </Image>
+            </Grid>
         <!--MAIN 01-->
         <Grid Grid.Row="1" ColumnDefinitions="*,auto" Padding="20">
             <Grid RowDefinitions="auto,auto">
@@ -50,10 +52,19 @@
                    Source="education.png"
                    HeightRequest="55"
                    Margin="0,0,10,0"
-                   VerticalOptions="Center"/>
+                   VerticalOptions="Center"
+                   HorizontalOptions="Center"/>
         </Grid>
         <!--Categories 02-->
-        <Grid Grid.Row="2"  RowDefinitions="auto,auto"  RowSpacing="30">
+            <Border Grid.Row="2" 
+                    Padding="0,20" 
+                    Stroke="{DynamicResource BackgroundColor}" 
+                    BackgroundColor="{DynamicResource BackgroundColor}"
+                    >
+                <!--<Border.StrokeShape>
+                    <RoundRectangle CornerRadius="50"/>
+                </Border.StrokeShape>-->
+                <Grid  RowDefinitions="auto,auto"  RowSpacing="30">
             <Grid Grid.Row='0' ColumnDefinitions="*,*" ColumnSpacing="60">
                 <Grid Grid.Column="0" RowDefinitions="*,*,*" RowSpacing="5">
                     <Image Source="group.png"
@@ -116,7 +127,7 @@
 
                 </Grid>
             </Grid>
-        </Grid>
+        </Grid></Border>
         <!--Average 03-->
         <Grid Grid.Row="3" ColumnDefinitions="*,auto" Padding="20,30">
             <Grid RowDefinitions="auto,auto">

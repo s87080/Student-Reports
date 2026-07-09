@@ -4,6 +4,7 @@
              x:Class="Student_Reports.AppPages.AttendanceReport"
              Title="AttendanceReport"
              Shell.NavBarIsVisible="False"
+             NavigationPage.HasNavigationBar="False"
              BackgroundColor="{DynamicResource WhiteColor}">
     <ScrollView>
     <Grid RowDefinitions="auto,auto,auto,auto,auto">
@@ -13,13 +14,17 @@
            ColumnSpacing="20" 
            BackgroundColor="{DynamicResource PrimaryColor}"
            HeightRequest="50">
-            <Image Source="leftarrow.png"
+                <Image Source="leftarrow.png"
                 HeightRequest="30"
                 WidthRequest="20"
                 Margin="20,0,0,0"
                 VerticalOptions="Center"
-                />
-            <Label Grid.Column="1"
+                >
+                    <Image.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="Back"/>
+                    </Image.GestureRecognizers>
+                </Image>
+                <Label Grid.Column="1"
                 Text="Attendance Report" 
                 HorizontalTextAlignment="Center" 
                 VerticalOptions="Center"
@@ -43,14 +48,27 @@
         <Grid Grid.Row="1" RowDefinitions="auto,auto,auto">
             <Grid RowDefinitions="auto,auto" Padding="20" RowSpacing="8">
                 <Label Text="Select Class" TextColor="{DynamicResource TextPrimaryColor}"/>
-                <Grid Grid.Row="1" ColumnDefinitions="*,auto">
-                    <Label Text="Class 10-A"  TextColor="{DynamicResource TextPrimaryColor}" FontAttributes="Bold"
-                           FontSize="18" Padding="20,0"/>
-                    <Image Source="down.png" HeightRequest="18" WidthRequest="18" HorizontalOptions="End">
+                    <Grid Grid.Row="1" ColumnDefinitions="*,auto">
+                        <Label x:Name="ClassLabel" Text="Class 10-A"  TextColor="{DynamicResource TextPrimaryColor}" FontAttributes="Bold"
+                               FontSize="18" Padding="20,0"/>
+                        <Image x:Name="DropDownImage" Source="down.png" HeightRequest="18" WidthRequest="18" HorizontalOptions="End">
+                            <Image.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OpenPicker"/>
+                            </Image.GestureRecognizers>
+                        </Image>
 
-                    </Image>
+                    </Grid>
+                    <Picker x:Name="ClassPicker"
+                            IsVisible="False"
+                            SelectedIndexChanged="ClassPicker_SelectedIndexChanged">
+                        <Picker.Items>
+                            <x:String>Class 10-A</x:String>
+                            <x:String>Class 10-B</x:String>
+                            <x:String>Class 11-A</x:String>
+                            <x:String>Class 12-A</x:String>
+                        </Picker.Items>
+                    </Picker>
                 </Grid>
-            </Grid>
             <Grid Grid.Row="1" RowDefinitions="auto,auto" Padding="20,0" RowSpacing="8">
                 <Label Text="Select Date" TextColor="{DynamicResource TextPrimaryColor}"/>
                 <Grid Grid.Row="1" ColumnDefinitions="*,auto">
@@ -109,7 +127,7 @@
                         </Grid>
                     </Grid>
                     <!--ABSENT-->
-                    <Grid Grid.Row="1" ColumnDefinitions="*,auto" ColumnSpacing="10">
+                    <Grid Grid.Row="1" ColumnDefinitions="auto,auto" ColumnSpacing="10">
                         <Image Source="reddot.png"
                                HeightRequest="80"
                                WidthRequest="80"
@@ -120,7 +138,7 @@
                         </Grid>
                     </Grid>
                     <!--LEAVE-->
-                    <Grid Grid.Row="2" ColumnDefinitions="*,auto" ColumnSpacing="10">
+                    <Grid Grid.Row="2" ColumnDefinitions="auto,auto" ColumnSpacing="10">
                         <Image Source="yellowdot.png"
                                HeightRequest="80"
                                WidthRequest="80"

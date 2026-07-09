@@ -4,6 +4,8 @@
              x:Class="Student_Reports.AppPages.ForgetPaswword"
              Title="ForgetPaswword"
              Shell.NavBarIsVisible="False"
+             Shell.TabBarIsVisible="False"
+             NavigationPage.HasNavigationBar="False"
              BackgroundColor="{DynamicResource WhiteColor}">
     <Grid RowDefinitions="Auto,*">
         <Label Text="Forgot Password"
@@ -94,6 +96,9 @@
                                 <FormattedString>
                                     <Span Text="Don't have an account? " FontSize="12" TextColor="{DynamicResource TextPrimaryColor}" FontAttributes="Bold"/>
                                     <Span Text="Sign Up" FontSize="12" TextColor="{DynamicResource PrimaryColor}" FontAttributes="Bold">
+                                        <Span.GestureRecognizers>
+                                            <TapGestureRecognizer Tapped="SignUp"/>
+                                        </Span.GestureRecognizers>
                                     </Span>
                                 </FormattedString>
 

@@ -4,22 +4,18 @@
              x:Class="Student_Reports.AppPages.Reports"
              Title="Reports"
              Shell.NavBarIsVisible="False"
+             NavigationPage.HasNavigationBar="False"
              BackgroundColor="{DynamicResource WhiteColor}">
     <ScrollView>
     <Grid RowDefinitions="auto,auto,auto,auto,auto,auto">
 
         <Grid Grid.Row="0" 
-           ColumnDefinitions="auto,*,auto"                        
+           ColumnDefinitions="50,*,50"                        
            ColumnSpacing="20" 
            BackgroundColor="{DynamicResource PrimaryColor}"
            HeightRequest="50">
-            <Image Source="leftarrow.png"
-                HeightRequest="30"
-                WidthRequest="20"
-                Margin="20,0,0,0"
-                VerticalOptions="Center"
-                />
-            <Label Grid.Column="1"
+                <Grid Grid.Column="0"/>
+                <Label Grid.Column="1"
                 Text="Report Card" 
                 HorizontalTextAlignment="Center" 
                 VerticalOptions="Center"
@@ -104,29 +100,7 @@
                                    Text="Section: 2023-24"
                                    FontSize="14"
                                    TextColor="Gray"/>
-
-                            
-
                         </Grid>
-
-                        <!-- Badge -->
-                        <!--
-                <Frame Grid.Column="2"
-                       WidthRequest="28"
-                       HeightRequest="28"
-                       CornerRadius="14"
-                       BackgroundColor="#4F46E5"
-                       Padding="0"
-                       VerticalOptions="Center">
-
-                    <Label Text="3"
-                           HorizontalOptions="Center"
-                           VerticalOptions="Center"
-                           TextColor="White"
-                           FontSize="13"
-                           FontAttributes="Bold"/>
-                </Frame>-->
-
                     </Grid>
                 </Grid>
             </Border>
@@ -199,11 +173,11 @@
                 <Button Grid.Column="0" Text="Downloard PDF"
                         VerticalOptions="End" BackgroundColor="{DynamicResource SuccessColor}" 
                         TextColor="{DynamicResource WhiteColor}" FontAttributes="Bold" FontSize="18" 
-                        Margin="20,10,20,20" HeightRequest="30"/>
+                        Margin="20,10,20,20" HeightRequest="30" Clicked="PDF"/>
                 <Button Grid.Column="1" Text="Share"
                         VerticalOptions="End" BackgroundColor="{DynamicResource PrimaryColor}" 
                         TextColor="{DynamicResource WhiteColor}" FontAttributes="Bold" FontSize="18" 
-                        Margin="20,10,20,20" HeightRequest="30"/>
+                        Margin="20,10,20,20" HeightRequest="30" Clicked="share"/>
                 
             </Grid>
     </Grid>

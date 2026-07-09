@@ -4,6 +4,8 @@
              x:Class="Student_Reports.AppPages.SecurityPin"
              Title="SecurityPin"
              Shell.NavBarIsVisible="False"
+             Shell.TabBarIsVisible="False"
+             NavigationPage.HasNavigationBar="False"
              BackgroundColor="{DynamicResource WhiteColor}">
     <Grid RowDefinitions="Auto,*">
         <Label Text="Security Pin"
@@ -68,7 +70,8 @@
                             TextColor="{DynamicResource White}"
                             FontAttributes="Bold"
                             FontSize="18"
-                            HorizontalOptions="Center"/>
+                            HorizontalOptions="Center"
+                            Clicked="SendAgain"/>
                 </VerticalStackLayout>
 
                 <VerticalStackLayout Grid.Row="1" Spacing="10" Margin="0,0,0,20">
@@ -93,7 +96,11 @@
                                 <Span Text="Sign Up" 
                                       FontSize="12" 
                                       TextColor="{DynamicResource PrimaryColor}" 
-                                      FontAttributes="Bold"/>
+                                      FontAttributes="Bold">
+                                    <Span.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="SIGNUP"/>
+                                    </Span.GestureRecognizers>
+                                </Span>
                             </FormattedString>
                         </Label.FormattedText>
                     </Label>

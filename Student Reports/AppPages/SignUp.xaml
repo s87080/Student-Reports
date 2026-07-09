@@ -4,6 +4,7 @@
              x:Class="Student_Reports.AppPages.SignUp"
              Title="SignUp"
              Shell.NavBarIsVisible="False"
+             NavigationPage.HasNavigationBar="False"
              Shell.TabBarIsVisible="False"
              BackgroundColor="{DynamicResource WhiteColor}">
              
@@ -172,7 +173,11 @@
                                           FontSize="12"/>
                                     <Span Text=" Log In" 
                                           TextColor="{DynamicResource PrimaryColor}" 
-                                          FontAttributes="Bold" FontSize="12"/>
+                                          FontAttributes="Bold" FontSize="12">
+                                        <Span.GestureRecognizers>
+                                            <TapGestureRecognizer Tapped="LOGIN"/>
+                                        </Span.GestureRecognizers>
+                                    </Span>
 
                                 </FormattedString>
                             </Label.FormattedText>

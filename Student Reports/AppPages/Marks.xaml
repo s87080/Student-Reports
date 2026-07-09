@@ -8,17 +8,12 @@
     <ScrollView>
     <Grid RowDefinitions="auto,auto,auto,auto">
         <Grid Grid.Row="0" 
-              ColumnDefinitions="auto,*,auto"                        
+              ColumnDefinitions="50,*,50"                        
               ColumnSpacing="20" 
               BackgroundColor="{DynamicResource PrimaryColor}"
               HeightRequest="50">
-            <Image Source="leftarrow.png"
-                   HeightRequest="30"
-                   WidthRequest="20"
-                   Margin="20,0,0,0"
-                   VerticalOptions="Center"
-                   />
-            <Label Grid.Column="1"
+                <Grid Grid.Column="0"/>
+                <Label Grid.Column="1"
                    Text="Marks" 
                    HorizontalTextAlignment="Center" 
                    VerticalOptions="Center"
@@ -39,36 +34,79 @@
             </Image>
         </Grid>
         <Grid Grid.Row="1" RowDefinitions="auto,auto,auto">
-            <Grid RowDefinitions="auto,auto" Padding="20" RowSpacing="8">
+            <!--Class-->
+            <Grid RowDefinitions="auto,auto,0" Padding="20" RowSpacing="8">
                 <Label Text="Select Class" TextColor="{DynamicResource TextPrimaryColor}"/>
                 <Grid Grid.Row="1" ColumnDefinitions="*,auto">
-                    <Label Text="Class 10-A"  TextColor="{DynamicResource TextPrimaryColor}" FontAttributes="Bold"
+                        <Label x:Name="ClassLabel" Text="Class 10-A"  TextColor="{DynamicResource TextPrimaryColor}" FontAttributes="Bold"
                            FontSize="18" Padding="20,0"/>
                     <Image Source="down.png" HeightRequest="18" WidthRequest="18" HorizontalOptions="End">
+                            <Image.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OpenClassPicker"/>
+                            </Image.GestureRecognizers>
 
                     </Image>
                 </Grid>
-            </Grid>
-            <Grid Grid.Row="1" RowDefinitions="auto,auto" Padding="20,0" RowSpacing="8">
+                    <Picker x:Name="ClassPicker"
+                            Grid.Row="2"
+                            IsVisible="False"
+                            SelectedIndexChanged="ClassChanged">
+                        <Picker.Items>
+                            <x:String>Class 10-A</x:String>
+                            <x:String>Class 10-B</x:String>
+                            <x:String>Class 11-A</x:String>
+                            <x:String>Class 12-A</x:String>
+                        </Picker.Items>
+                    </Picker>
+                </Grid>
+            <!--Students-->
+            <Grid Grid.Row="1" RowDefinitions="auto,auto,0" Padding="20,0" RowSpacing="8">
                 <Label Text="Select Student" TextColor="{DynamicResource TextPrimaryColor}"/>
                 <Grid Grid.Row="1" ColumnDefinitions="*,auto">
-                    <Label Text="Aarav Sharma (101)"  TextColor="{DynamicResource TextPrimaryColor}" FontAttributes="Bold"
+                        <Label x:Name="StudentLabel" Text="Aarav Sharma (101)"  TextColor="{DynamicResource TextPrimaryColor}" FontAttributes="Bold"
                            FontSize="18" Padding="20,0"/>
                     <Image Source="down.png" HeightRequest="18" WidthRequest="18" HorizontalOptions="End">
-
-                    </Image>
+                            <Image.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OpenStudentPicker"/>
+                            </Image.GestureRecognizers>
+                        </Image>
                 </Grid>
-            </Grid>
-            <Grid Grid.Row="2" RowDefinitions="auto,auto" Padding="20" RowSpacing="8">
+                    <Picker x:Name="StudentPicker"
+                            Grid.Row="2"
+                            IsVisible="False"
+                            SelectedIndexChanged="StudentChanged">
+                        <Picker.Items>
+                            <x:String>Aarav Sharma (101)</x:String>
+                            <x:String>Riya Singh (102)</x:String>
+                            <x:String>Aditya Verma (103)</x:String>
+                            <x:String>Meera Patel (104)</x:String>
+                        </Picker.Items>
+                    </Picker>
+                </Grid>
+            <!--Exam-->
+            <Grid Grid.Row="2" RowDefinitions="auto,auto,0" Padding="20" RowSpacing="8">
                 <Label Text="Exam Type" TextColor="{DynamicResource TextPrimaryColor}"/>
                 <Grid Grid.Row="1" ColumnDefinitions="*,auto">
-                    <Label Text="Mid Term" TextColor="{DynamicResource TextPrimaryColor}" FontAttributes="Bold"
+                        <Label x:Name="ExamLabel" Text="Mid Term" TextColor="{DynamicResource TextPrimaryColor}" FontAttributes="Bold"
                            FontSize="18" Padding="20,0"/>
                     <Image Source="down.png" HeightRequest="18" WidthRequest="18" HorizontalOptions="End">
-
-                    </Image>
+                            <Image.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OpenExamPicker"/>
+                            </Image.GestureRecognizers>
+                        </Image>
                 </Grid>
-            </Grid>
+                    <Picker x:Name="ExamPicker"
+                            Grid.Row="2"
+                            IsVisible="False"
+                            SelectedIndexChanged="ExamChanged">
+                        <Picker.Items>
+                            <x:String>Mid Term</x:String>
+                            <x:String>Final Term</x:String>
+                            <x:String>Unit Test 1</x:String>
+                            <x:String>Unit Test 2</x:String>
+                        </Picker.Items>
+                    </Picker>
+                </Grid>
         </Grid>
         <Grid Grid.Row="2"
               Margin="20"

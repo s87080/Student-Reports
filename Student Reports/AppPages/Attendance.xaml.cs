@@ -92,4 +92,20 @@ public partial class Attendance : ContentPage
 	{
 		await Navigation.PushAsync(new AttendanceReport());
 	}
+	private async void OnBackTapped(object sender, EventArgs e)
+	{
+		await Navigation.PushAsync(new Dashboard());
+	}
+    private void OpenPicker(object sender, TappedEventArgs e)
+    {
+        ClassPicker.Focus();
+    }
+
+    private void ClassPicker_SelectedIndexChanged(object sender, EventArgs e)
+    {
+        if (ClassPicker.SelectedItem != null)
+        {
+            ClassLabel.Text = ClassPicker.SelectedItem.ToString();
+        }
+    }
 }

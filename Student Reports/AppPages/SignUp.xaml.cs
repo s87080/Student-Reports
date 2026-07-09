@@ -10,4 +10,8 @@ public partial class SignUp : ContentPage
 	{
 		await Navigation.PushAsync(new SignIn());
 	}
+	private async void LOGIN(object sender, EventArgs e)
+	{
+		await Navigation.PushAsync(new SignIn());
+	}
 }

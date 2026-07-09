@@ -7,7 +7,7 @@
              BackgroundColor="{DynamicResource WhiteColor}">
     <Grid RowDefinitions="auto,auto,auto">
         <Grid Grid.Row="0" 
-          ColumnDefinitions="auto,*"                        
+          ColumnDefinitions="50,*,50"                        
           ColumnSpacing="20" 
           BackgroundColor="{DynamicResource PrimaryColor}"
           HeightRequest="50">
@@ -30,17 +30,8 @@
                FontAttributes="Bold"
                FontSize="20"
                />
-            <!--<Image Grid.Column="1" 
-               Source="addstudents.png"
-               HeightRequest="30"
-               WidthRequest="20"
-               VerticalOptions="Center"
-               Margin="0,0,20,0"
-               >
-                <Image.GestureRecognizers>
-                    <TapGestureRecognizer Tapped="OnAddStudents"/>
-                </Image.GestureRecognizers>
-            </Image>-->
+            <Grid Grid.Column="2"></Grid>
+          
         </Grid>
         <Grid Grid.Row="1" Padding="20" RowDefinitions="auto,auto">
             <Border Grid.Row="0"

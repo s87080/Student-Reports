@@ -6,6 +6,22 @@ namespace Student_Reports.AppPages;
 
 public partial class AttendanceReport : ContentPage
 {
+    private async void Back(object sender, EventArgs e)
+    {
+        await Navigation.PushAsync(new Attendance());
+    }
+    private void OpenPicker(object sender, TappedEventArgs e)
+    {
+        ClassPicker.Focus();
+    }
+
+    private void ClassPicker_SelectedIndexChanged(object sender, EventArgs e)
+    {
+        if (ClassPicker.SelectedItem != null)
+        {
+            ClassLabel.Text = ClassPicker.SelectedItem.ToString();
+        }
+    }
     public ObservableCollection<StudentPercentage> AllStudents { get; set; }
 
     public AttendanceReport()

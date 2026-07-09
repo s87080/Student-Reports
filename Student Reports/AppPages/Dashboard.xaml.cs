@@ -39,5 +39,9 @@ public partial class Dashboard : ContentPage
             SubTitle = "Yesterday, 04:45 PM"
         });
     }
-    
+
+    private async void Notification(object sender, TappedEventArgs e)
+    {
+        await Navigation.PushAsync(new Notification());
+    }
 }

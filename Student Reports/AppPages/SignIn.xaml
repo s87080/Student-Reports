@@ -4,6 +4,7 @@
              x:Class="Student_Reports.AppPages.SignIn"
              Title="SignIn"
              Shell.NavBarIsVisible="False"
+             NavigationPage.HasNavigationBar="False"
              Shell.TabBarIsVisible="False"
              BackgroundColor="{DynamicResource WhiteColor}">
     <Grid RowDefinitions="Auto,*">

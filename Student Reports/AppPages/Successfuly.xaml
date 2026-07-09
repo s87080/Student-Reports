@@ -4,7 +4,9 @@
              x:Class="Student_Reports.AppPages.Successfuly"
              Title="Successfuly"
              Shell.NavBarIsVisible="False"
-             BackgroundColor="{DynamicResource BlueAccentColor}">
+             Shell.TabBarIsVisible="False"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="{DynamicResource PrimaryColor}">
     
     <Grid VerticalOptions = "CenterAndExpand" HorizontalOptions="Center">
         <VerticalStackLayout Spacing="30" HorizontalOptions="Center" VerticalOptions="Center">

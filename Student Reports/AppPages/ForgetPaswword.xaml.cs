@@ -14,4 +14,8 @@ public partial class ForgetPaswword : ContentPage
     {
         await Navigation.PushAsync(new SignIn());
     }
+    private async void SignUp(object sender, EventArgs e)
+    {
+        await Navigation.PushAsync(new SignUp());
+    }
 }

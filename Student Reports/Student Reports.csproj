@@ -99,6 +99,9 @@
 	  <MauiXaml Update="AppPages\NewPassword.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
+	  <MauiXaml Update="AppPages\Notification.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
 	  <MauiXaml Update="AppPages\Reports.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
