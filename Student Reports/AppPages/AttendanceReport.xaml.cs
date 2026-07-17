@@ -6,6 +6,45 @@ namespace Student_Reports.AppPages;
 
 public partial class AttendanceReport : ContentPage
 {
+    //For Annimation
+    private bool _isAnimated = true;
+
+    //Animation
+    //protected override async void OnAppearing()
+    //{
+    //    base.OnAppearing();
+
+    //    MainLayout.Opacity = 0.5;
+    //    MainLayout.Scale = 0.5;
+
+    //    await Task.WhenAll(
+    //        MainLayout.ScaleTo(1, 500, Easing.CubicOut),
+    //        MainLayout.FadeTo(1, 500)
+    //    );
+    //}
+    protected override async void OnAppearing()
+    {
+        base.OnAppearing();
+
+        if (_isAnimated)
+        {
+            _isAnimated = true; // Agli baar ke liye disable kar diya
+
+            MainLayout.Opacity = 0.5;
+            MainLayout.Scale = 0.8;
+
+            await Task.WhenAll(
+                MainLayout.ScaleTo(1, 400, Easing.CubicOut),
+                MainLayout.FadeTo(1, 400)
+            );
+        }
+        else
+        {
+            // Back aane par direct full opacity aur scale par show karega, bina animation ke glitch hue.
+            MainLayout.Opacity = 1.0;
+            MainLayout.Scale = 1.0;
+        }
+    }
     private async void Back(object sender, EventArgs e)
     {
         await Navigation.PushAsync(new Attendance());

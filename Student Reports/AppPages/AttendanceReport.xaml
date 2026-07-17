@@ -7,7 +7,7 @@
              NavigationPage.HasNavigationBar="False"
              BackgroundColor="{DynamicResource WhiteColor}">
     <ScrollView>
-    <Grid RowDefinitions="auto,auto,auto,auto,auto">
+    <Grid x:Name="MainLayout" RowDefinitions="auto,auto,auto,auto,auto">
         
         <Grid Grid.Row="0" 
            ColumnDefinitions="auto,*,auto"                        

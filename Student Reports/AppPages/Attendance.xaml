@@ -5,8 +5,13 @@
              Title="Attendance"
              Shell.NavBarIsVisible="False"
              BackgroundColor="{DynamicResource WhiteColor}">
-    <Grid RowDefinitions="auto,auto,auto,*">
+    <Grid x:Name="MainLayout">
+
+        <Grid RowDefinitions="auto,auto,*,auto"
+              x:Name="ContentLayout"
+              IsVisible="False">
         <Grid Grid.Row="0" 
+             
               ColumnDefinitions="50,*,50"                        
               ColumnSpacing="20" 
               BackgroundColor="{DynamicResource PrimaryColor}"
@@ -29,6 +34,9 @@
                    FontAttributes="Bold"
                    FontSize="20"
             />
+            <Grid Grid.Row="2">
+                
+            </Grid>
          
         </Grid>
         <Grid Grid.Row="1" RowDefinitions="auto,auto,auto">
@@ -67,7 +75,7 @@
             </Grid>
             <Label Padding="20" Grid.Row="2" Text="Total Students: 30" FontAttributes="Bold" FontSize="22"/>
         </Grid>
-        <ScrollView Grid.Row="2">
+        
         <CollectionView Grid.Row="2" ItemsSource="{Binding AllTotalStudents}" Margin="20,0,20,0">
             <CollectionView.Header>
                 <Grid ColumnDefinitions="80,*,100"
@@ -105,11 +113,39 @@
                 </DataTemplate>
             </CollectionView.ItemTemplate>
         </CollectionView>
-        </ScrollView>
+        
         <Button Grid.Row="3" Clicked="Saaave" Text="Save Attendance"
                 VerticalOptions="End" BackgroundColor="{DynamicResource PrimaryColor}" 
                 TextColor="{DynamicResource WhiteColor}" FontAttributes="Bold" FontSize="18" 
                 Margin="20,10,20,20" HeightRequest="50"/>
+        </Grid>
+        <!-- Full Screen Loader -->
+        <Grid x:Name="LoadingOverlay"
+              IsVisible="True"
+              BackgroundColor="{DynamicResource PrimaryColor}"
+              HorizontalOptions="Fill"
+              VerticalOptions="Fill"
+              ZIndex="999">
 
+            <VerticalStackLayout
+                HorizontalOptions="Center"
+                VerticalOptions="Center"
+                Spacing="15">
+
+                <ActivityIndicator
+                    IsRunning="True"
+                    WidthRequest="50"
+                    HeightRequest="50"
+                    Color="White"/>
+
+                <Label Text="Loading Attendence..."
+                       TextColor="{DynamicResource WhiteColor}"
+                       FontSize="16"
+                       FontAttributes="Bold"
+                       HorizontalOptions="Center"/>
+
+            </VerticalStackLayout>
+
+        </Grid>        
     </Grid>
 </ContentPage>

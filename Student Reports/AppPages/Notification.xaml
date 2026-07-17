@@ -2,6 +2,194 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="Student_Reports.AppPages.Notification"
-             Title="Notification">
-    
+             Title="Notification"
+             Shell.NavBarIsVisible="False"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="{DynamicResource WhiteColor}">
+
+    <Grid x:Name="MainLayout"
+          BackgroundColor="{DynamicResource BackgroundColor}">
+        <Grid RowDefinitions="Auto,*"
+              x:Name="ContentLayout"
+              IsVisible="False">
+            <!--Header-->
+            <Grid Grid.Row="0"
+              Padding="16,10"
+              ColumnDefinitions="Auto,Auto,*,Auto,Auto"
+              ColumnSpacing="14"
+              BackgroundColor="{DynamicResource PrimaryColor}"
+              HeightRequest="52">
+
+            <Image Grid.Column="0"
+                  />
+
+            <Image Grid.Column="1"
+                   Source="bell.png"
+                   HeightRequest="22"
+                   WidthRequest="22"
+                   VerticalOptions="Center"/>
+
+            <Label Grid.Column="2"
+                   Text="Notifications"
+                   VerticalOptions="Center"
+                   TextColor="{DynamicResource WhiteColor}"
+                   FontAttributes="Bold"
+                   FontSize="17"/>
+
+            <Image Grid.Column="3"
+                   Source="bin.png"
+                   HeightRequest="20"
+                   WidthRequest="20"
+                   VerticalOptions="Center"/>
+
+            <Image Grid.Column="4"
+                   Source="dots.png"
+                   HeightRequest="20"
+                   WidthRequest="20"
+                   VerticalOptions="Center"/>
+        </Grid>
+
+            <!--List-->
+            <CollectionView Grid.Row="1"
+                         Margin="0,4"
+                         ItemsSource="{Binding AllNotification}">
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+
+                    <Border Margin="12,6"
+                            Padding="12,10"
+                            StrokeThickness="0"
+                            BackgroundColor="White">
+
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="16"/>
+                        </Border.StrokeShape>
+
+                        <Border.Shadow>
+                            <Shadow Brush="Black"
+                                    Opacity="0.06"
+                                    Radius="10"
+                                    Offset="0,3"/>
+                        </Border.Shadow>
+
+                        <Grid ColumnDefinitions="46,*,Auto"
+                              ColumnSpacing="12"
+                              VerticalOptions="Center">
+
+                            <!--Icon-->
+                            <Grid Grid.Column="0" WidthRequest="46" HeightRequest="46">
+                                <Border StrokeThickness="0"
+                                        BackgroundColor="#E5F5F4"
+                                        HeightRequest="46"
+                                        WidthRequest="46">
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="12"/>
+                                    </Border.StrokeShape>
+
+                                    <Image Source="{Binding Image}"
+                                           HeightRequest="24"
+                                           WidthRequest="24"
+                                           HorizontalOptions="Center"
+                                           VerticalOptions="Center"/>
+                                </Border>
+
+                                <!--Unread indicator-->
+                                <BoxView Color="{DynamicResource PrimaryColor}"
+                                         WidthRequest="9"
+                                         HeightRequest="9"
+                                         CornerRadius="50"
+                                         HorizontalOptions="End"
+                                         VerticalOptions="Start"
+                                         IsVisible="{Binding IsUnread}"/>
+                            </Grid>
+
+                            <!--Text-->
+                            <VerticalStackLayout Grid.Column="1"
+                                                  Spacing="2"
+                                                  VerticalOptions="Center">
+
+                                <Label Text="{Binding Title}"
+                                       TextColor="{DynamicResource TextPrimaryColor}"
+                                       FontAttributes="Bold"
+                                       FontSize="14"
+                                       LineBreakMode="TailTruncation"/>
+
+                                <Label Text="{Binding SubTitle}"
+                                       TextColor="{DynamicResource TextPrimaryColor}"
+                                       Opacity="0.75"
+                                       FontSize="12"
+                                       LineBreakMode="TailTruncation"/>
+
+                                <Label Text="{Binding Time}"
+                                       FontSize="11"
+                                       TextColor="LightGray"/>
+                            </VerticalStackLayout>
+
+                            <!--Action-->
+                            <Button Grid.Column="2"
+                                    Text="View"
+                                    FontSize="12"
+                                    Padding="14,0"
+                                    BackgroundColor="{DynamicResource PrimaryColor}"
+                                    TextColor="White"
+                                    HeightRequest="32"
+                                    CornerRadius="16"
+                                    VerticalOptions="Center"/>
+                        </Grid>
+
+                    </Border>
+
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+            <!--Empty state-->
+            <CollectionView.EmptyView>
+                <VerticalStackLayout HorizontalOptions="Center"
+                                      VerticalOptions="Center"
+                                      Spacing="8"
+                                      Margin="0,60,0,0">
+                    <Image Source="bell.png"
+                           HeightRequest="40"
+                           WidthRequest="40"
+                           Opacity="0.3"/>
+                    <Label Text="No notifications yet"
+                           FontSize="14"
+                           TextColor="LightGray"
+                           HorizontalTextAlignment="Center"/>
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+
+        </CollectionView>
+        </Grid>
+        <!-- Full Screen Loader -->
+        <Grid x:Name="LoadingOverlay"
+              IsVisible="True"
+              BackgroundColor="{DynamicResource PrimaryColor}"
+              HorizontalOptions="Fill"
+              VerticalOptions="Fill"
+              ZIndex="999">
+
+            <VerticalStackLayout
+                HorizontalOptions="Center"
+                VerticalOptions="Center"
+                Spacing="15">
+
+                <ActivityIndicator
+                    IsRunning="True"
+                    WidthRequest="50"
+                    HeightRequest="50"
+                    Color="White"/>
+
+                <Label Text="Loading Students..."
+                       TextColor="{DynamicResource WhiteColor}"
+                       FontSize="16"
+                       FontAttributes="Bold"
+                       HorizontalOptions="Center"/>
+
+            </VerticalStackLayout>
+
+        </Grid>
+
+    </Grid>
 </ContentPage>

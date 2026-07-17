@@ -8,7 +8,7 @@
              Shell.TabBarIsVisible="False"
              BackgroundColor="{DynamicResource WhiteColor}">
              
-    <Grid RowDefinitions="Auto,*">
+    <Grid x:Name="MainLayout" RowDefinitions="Auto,*">
         <Label Text="Create Account"
                TextColor="{DynamicResource PrimaryColor}"
                FontSize="30" 

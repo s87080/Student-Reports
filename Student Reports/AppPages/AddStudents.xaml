@@ -6,19 +6,26 @@
              Shell.NavBarIsVisible="False"
              BackgroundColor="{DynamicResource WhiteColor}">
     <ScrollView>
-    <Grid RowDefinitions="auto,auto">
-        <Grid Grid.Row="0" 
+    <Grid x:Name="MainLayout" >
+       <Grid RowDefinitions="auto,auto"
+                  x:Name="ContentLayout"
+                  IsVisible="False">
+                <Grid Grid.Row="0" 
             ColumnDefinitions="auto,*,auto"                        
             ColumnSpacing="20" 
             BackgroundColor="{DynamicResource PrimaryColor}"
             HeightRequest="50">
-            <Image Source="leftarrow.png"
+                    <Image Source="leftarrow.png"
                  HeightRequest="30"
                  WidthRequest="20"
                  Margin="20,0,0,0"
                  VerticalOptions="Center"
-                 />
-            <Label Grid.Column="1"
+                 >
+                        <Image.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnBackTaped"/>
+                        </Image.GestureRecognizers>
+                    </Image>
+                    <Label Grid.Column="1"
                  Text="Add Students" 
                  HorizontalTextAlignment="Center" 
                  VerticalOptions="Center"
@@ -39,7 +46,7 @@
                 </Image.GestureRecognizers>
             </Image>
         </Grid>
-        <Grid Grid.Row="1" RowDefinitions="auto,auto">
+            <Grid Grid.Row="1" RowDefinitions="auto,auto">
             <AbsoluteLayout WidthRequest="90"
                             HeightRequest="90"
                             HorizontalOptions="Center"
@@ -330,6 +337,35 @@
 
             </Grid>
         </Grid>
-    </Grid>
+            </Grid>
+            <!-- Full Screen Loader -->
+            <Grid x:Name="LoadingOverlay"
+       IsVisible="True"
+       BackgroundColor="{DynamicResource PrimaryColor}"
+       HorizontalOptions="Fill"
+       VerticalOptions="Fill"
+       ZIndex="999">
+
+                <VerticalStackLayout
+         HorizontalOptions="Center"
+         VerticalOptions="Center"
+         Spacing="15">
+
+                    <ActivityIndicator
+             IsRunning="True"
+             WidthRequest="50"
+             HeightRequest="50"
+             Color="White"/>
+
+                    <Label Text="Loading Students..."
+                TextColor="{DynamicResource WhiteColor}"
+                FontSize="16"
+                FontAttributes="Bold"
+                HorizontalOptions="Center"/>
+
+                </VerticalStackLayout>
+
+            </Grid>
+        </Grid>
     </ScrollView>
 </ContentPage>

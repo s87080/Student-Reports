@@ -7,8 +7,12 @@
              NavigationPage.HasNavigationBar="False"
              BackgroundColor="{DynamicResource WhiteColor}">
     <ScrollView>
-    <Grid RowDefinitions="auto,auto,auto,auto,auto,auto">
-
+    <Grid x:Name="MainLayout">
+        <Grid RowDefinitions="auto,auto,auto,auto,auto,auto"
+              x:Name="ContentLayout"
+              IsVisible="False">
+                
+            
         <Grid Grid.Row="0" 
            ColumnDefinitions="50,*,50"                        
            ColumnSpacing="20" 
@@ -169,7 +173,7 @@
             <Label Grid.Row="10" Grid.Column="0" Text="Attendance" FontAttributes="Bold" Margin="10,10"/>
             <Label Grid.Row="10" Grid.Column="3" Text="88%" Margin="10,10" FontAttributes="Bold" HorizontalTextAlignment="Center"/>
         </Grid>
-            <Grid Grid.Row="4" ColumnDefinitions="*,*" ColumnSpacing="05">
+        <Grid Grid.Row="4" ColumnDefinitions="*,*" ColumnSpacing="05">
                 <Button Grid.Column="0" Text="Downloard PDF"
                         VerticalOptions="End" BackgroundColor="{DynamicResource SuccessColor}" 
                         TextColor="{DynamicResource WhiteColor}" FontAttributes="Bold" FontSize="18" 
@@ -180,6 +184,35 @@
                         Margin="20,10,20,20" HeightRequest="30" Clicked="share"/>
                 
             </Grid>
-    </Grid>
+        </Grid>
+            <!-- Full Screen Loader -->
+            <Grid x:Name="LoadingOverlay"
+              IsVisible="True"
+              BackgroundColor="{DynamicResource PrimaryColor}"
+              HorizontalOptions="Fill"
+              VerticalOptions="Fill"
+              ZIndex="999">
+
+                <VerticalStackLayout
+                HorizontalOptions="Center"
+                VerticalOptions="Center"
+                Spacing="15">
+
+                    <ActivityIndicator
+                    IsRunning="True"
+                    WidthRequest="50"
+                    HeightRequest="50"
+                    Color="White"/>
+
+                    <Label Text="Loading Reports..."
+                       TextColor="{DynamicResource WhiteColor}"
+                       FontSize="16"
+                       FontAttributes="Bold"
+                       HorizontalOptions="Center"/>
+
+                </VerticalStackLayout>
+
+            </Grid>
+        </Grid>
     </ScrollView>
 </ContentPage>

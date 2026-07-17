@@ -8,7 +8,7 @@
              NavigationPage.HasNavigationBar="False"
              BackgroundColor="{DynamicResource PrimaryColor}">
     
-    <Grid VerticalOptions = "CenterAndExpand" HorizontalOptions="Center">
+    <Grid x:Name="MainLayout" VerticalOptions = "CenterAndExpand" HorizontalOptions="Center">
         <VerticalStackLayout Spacing="30" HorizontalOptions="Center" VerticalOptions="Center">
 
             <Grid HeightRequest="150" WidthRequest="150" HorizontalOptions="Center">

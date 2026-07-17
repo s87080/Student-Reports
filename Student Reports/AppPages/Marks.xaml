@@ -6,8 +6,11 @@
              Shell.NavBarIsVisible="False"
              BackgroundColor="{DynamicResource WhiteColor}">
     <ScrollView>
-    <Grid RowDefinitions="auto,auto,auto,auto">
-        <Grid Grid.Row="0" 
+    <Grid x:Name="MainLayout" >
+        <Grid RowDefinitions="auto,auto,auto,*"
+              x:Name="ContentLayout"
+              IsVisible="False">
+            <Grid Grid.Row="0" 
               ColumnDefinitions="50,*,50"                        
               ColumnSpacing="20" 
               BackgroundColor="{DynamicResource PrimaryColor}"
@@ -33,7 +36,7 @@
                 </Image.GestureRecognizers>-->
             </Image>
         </Grid>
-        <Grid Grid.Row="1" RowDefinitions="auto,auto,auto">
+            <Grid Grid.Row="1" RowDefinitions="auto,auto,auto">
             <!--Class-->
             <Grid RowDefinitions="auto,auto,0" Padding="20" RowSpacing="8">
                 <Label Text="Select Class" TextColor="{DynamicResource TextPrimaryColor}"/>
@@ -108,7 +111,7 @@
                     </Picker>
                 </Grid>
         </Grid>
-        <Grid Grid.Row="2"
+            <Grid Grid.Row="2"
               Margin="20"
               RowSpacing="0"
               ColumnSpacing="0"
@@ -172,10 +175,39 @@
             <Label Grid.Row="10" Grid.Column="0" Text="Attendance" FontAttributes="Bold" Margin="10,10"/>
             <Label Grid.Row="10" Grid.Column="3" Text="88%" Margin="10,10" FontAttributes="Bold" HorizontalTextAlignment="Center"/>
         </Grid>
-        <Button Grid.Row="3" Text="Save Marks"
+            <Button Grid.Row="3" Text="Save Marks"
                 VerticalOptions="End" BackgroundColor="{DynamicResource PrimaryColor}" 
                 TextColor="{DynamicResource WhiteColor}" FontAttributes="Bold" FontSize="18" 
                 Margin="20,10,20,20" HeightRequest="50"/>
-    </Grid>
+        </Grid>
+            <!-- Full Screen Loader -->
+            <Grid x:Name="LoadingOverlay"
+             IsVisible="True"
+             BackgroundColor="{DynamicResource PrimaryColor}"
+             HorizontalOptions="Fill"
+             VerticalOptions="Fill"
+             ZIndex="999">
+
+                <VerticalStackLayout
+               HorizontalOptions="Center"
+               VerticalOptions="Center"
+               Spacing="15">
+
+                    <ActivityIndicator
+                   IsRunning="True"
+                   WidthRequest="50"
+                   HeightRequest="50"
+                   Color="White"/>
+
+                    <Label Text="Loading Marks..."
+                      TextColor="{DynamicResource WhiteColor}"
+                      FontSize="16"
+                      FontAttributes="Bold"
+                      HorizontalOptions="Center"/>
+
+                </VerticalStackLayout>
+
+            </Grid>
+        </Grid>
     </ScrollView>
 </ContentPage>
